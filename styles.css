@@ -6,35 +6,35 @@
 
 /* ----------------------------- Tokens ----------------------------------- */
 :root {
-  /* Surfaces — deep obsidian studio */
-  --ink-0: #06080C;   /* deepest / behind hero */
-  --ink-1: #0A0D13;   /* page ground */
-  --ink-2: #0F131B;   /* raised panel */
-  --ink-3: #141924;   /* card */
-  --ink-4: #1B2130;   /* hover card */
+  /* Surfaces — light studio */
+  --ink-0: #E9ECF1;   /* alt bands / footer / cta / page-header / hero base */
+  --ink-1: #F5F7FA;   /* page ground */
+  --ink-2: #FFFFFF;   /* raised panel / cards */
+  --ink-3: #F3F6FA;   /* tinted card: matrix head, slider, tier hover */
+  --ink-4: #EBEFF5;   /* hover card */
 
   /* Ink / text */
-  --text:  #EEF1F5;
-  --muted: rgba(235,239,245,0.66);
-  --dim:   rgba(235,239,245,0.42);
+  --text:  #0E1620;
+  --muted: rgba(14,22,32,0.66);
+  --dim:   rgba(14,22,32,0.46);
 
   /* Brand accents — teal (trust/structure), gold (premium), red (action) */
   --teal:       #0089A9;
-  --teal-bri:   #2BABC7;   /* lifted for legibility on dark */
+  --teal-bri:   #00708A;   /* deepened for AA text on light */
   --teal-deep:  #004D5C;
-  --teal-wash:  rgba(0,137,169,0.12);
-  --gold:       #FFB948;
+  --teal-wash:  rgba(0,137,169,0.10);
+  --gold:       #FFB948;   /* bright: flag backgrounds (dark text on it) */
   --gold-bri:   #FFC869;
-  --gold-deep:  #B9842F;
-  --gold-wash:  rgba(255,185,72,0.12);
+  --gold-deep:  #8A5E1E;   /* deep amber: AA text + flag borders on light */
+  --gold-wash:  rgba(255,185,72,0.18);
   --red:        #DC3B41;
   --red-cta:    #D2353B;   /* button base — AA white text */
   --red-hi:     #E84A50;
-  --red-wash:   rgba(220,59,65,0.14);
+  --red-wash:   rgba(220,59,65,0.10);
 
   /* Lines */
-  --line:   rgba(238,241,245,0.10);
-  --line-2: rgba(238,241,245,0.18);
+  --line:   rgba(14,22,32,0.10);
+  --line-2: rgba(14,22,32,0.20);
 
   /* Type */
   --display: "Clash Display", "Satoshi", system-ui, sans-serif;
@@ -52,7 +52,7 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 0.7s;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* ----------------------------- Reset ------------------------------------ */
@@ -617,3 +617,40 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .elig li { display: flex; gap: 0.8rem; align-items: flex-start; color: var(--muted); }
 .elig li .n { font-family: var(--mono); font-size: 0.72rem; color: var(--teal-bri); flex: none; margin-top: 0.2rem; }
 .elig li strong { color: var(--text); font-weight: 600; }
+
+/* ==========================================================================
+   LIGHT THEME — overrides for elements on the dark hero image, on photos,
+   or previously hardcoded for a dark UI. The hero stays an immersive dark
+   studio photo; the rest of the page is light.
+   ========================================================================== */
+
+/* Masthead: a frosted light bar at all times (it overlays the dark hero) */
+.mast { background: rgba(245,247,250,0.86); backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid var(--line); }
+.mast.is-scrolled { background: rgba(245,247,250,0.95); border-bottom-color: var(--line); }
+.mobnav { background: rgba(245,247,250,0.98); }
+
+/* Hero keeps its dark photo → force light text over it */
+.hero__title, .hero .stat__num { color: #F6F8FB; }
+.hero .kick { color: #6FD3E8; }
+.hero .stat__label, .hero__scroll { color: rgba(240,243,246,0.74); }
+.hero__stats { border-top-color: rgba(255,255,255,0.16); }
+
+/* Sub-page headers are light now */
+.phead .lede { color: var(--muted); }
+
+/* Glass elements sitting on photos */
+.figure__badge { background: rgba(255,255,255,0.88); }
+.ba__tag--after { color: #4FC3DA; }
+
+/* Mobile dock: light "Text" button (Call stays red) */
+.dock a.is-text { background: rgba(255,255,255,0.96); }
+
+/* Gold reads as deep amber on light (stars, VIP accents, logo mark) */
+.quote__stars, .mcard__vip h4 { color: var(--gold-deep); }
+.mcard__vip li .ico { color: var(--gold-deep); }
+.brand__mark { color: var(--gold-deep); }
+.spark path { fill: var(--gold-deep); }
+
+/* Soften the booking glow on the light CTA band */
+.cta__glow { background: radial-gradient(circle, rgba(220,59,65,0.10), transparent 62%); }
