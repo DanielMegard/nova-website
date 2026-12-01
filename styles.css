@@ -403,20 +403,21 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .area__map {
   aspect-ratio: 4 / 3; border-radius: var(--radius); border: 1px solid var(--line); position: relative; overflow: hidden;
   background:
-    radial-gradient(circle at 42% 44%, var(--teal-wash), transparent 42%),
+    radial-gradient(circle at 50% 46%, var(--teal-wash), transparent 55%),
     var(--ink-2);
 }
 .area__map::before { /* faint grid */
   content: ""; position: absolute; inset: 0; opacity: 0.5;
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 44px 44px; mask-image: radial-gradient(circle at 42% 44%, #000 30%, transparent 72%);
+  background-size: 40px 40px; -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 34%, transparent 78%); mask-image: radial-gradient(circle at 50% 46%, #000 34%, transparent 78%);
 }
-.area__pin { position: absolute; left: 42%; top: 44%; transform: translate(-50%,-50%); display: grid; place-items: center; }
-.area__pin span { width: 14px; height: 14px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(0,137,169,0.28); }
-.area__pin em { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--teal); animation: ping 2.6s var(--ease) infinite; }
-@keyframes ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(6); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .area__pin em { display: none; } }
-.area__label { position: absolute; left: 42%; top: calc(44% + 18px); transform: translateX(-50%); font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+.area__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.area__county { fill: var(--teal-wash); stroke: var(--teal); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.area__dot { fill: var(--teal); }
+.area__ping { fill: var(--teal); opacity: 0.45; transform-box: fill-box; transform-origin: center; animation: areaPing 2.8s var(--ease) infinite; }
+@keyframes areaPing { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .area__ping { display: none; } }
+.area__svg text { fill: var(--text); font-family: var(--mono); font-size: 3.6px; letter-spacing: 0.1em; text-anchor: middle; }
 
 /* ----------------------------- FAQ -------------------------------------- */
 .faq { display: grid; gap: 0.6rem; }
@@ -654,3 +655,39 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 
 /* Soften the booking glow on the light CTA band */
 .cta__glow { background: radial-gradient(circle, rgba(220,59,65,0.10), transparent 62%); }
+
+/* ==========================================================================
+   AMBIENT LIGHT — soft blurred colour so the light theme isn't flat
+   ========================================================================== */
+body {
+  background:
+    radial-gradient(48vw 46vw at 12% 10%, rgba(0,137,169,0.13), transparent 58%),
+    radial-gradient(46vw 46vw at 92% 34%, rgba(255,185,72,0.13), transparent 58%),
+    radial-gradient(54vw 50vw at 44% 96%, rgba(220,59,65,0.07), transparent 58%),
+    var(--ink-1);
+  background-attachment: fixed;
+}
+/* Frost the alt bands so the ambient wash reads through them */
+.section--alt { background: rgba(255,255,255,0.55); }
+
+/* ==========================================================================
+   TWO-TIER EMPHASIS — blue "Best seller" (Premium / Monthly Mini),
+   gold stays on the top tier (Signature / VIP Club)
+   ========================================================================== */
+.pkgcard--flag-blue, .mcard--flag-blue {
+  border-color: var(--teal);
+  background: linear-gradient(180deg, rgba(0,137,169,0.09), transparent 44%), var(--ink-2);
+  box-shadow: 0 22px 50px -26px rgba(0,137,169,0.5);
+}
+.pkgcard__flag--blue, .mcard__flag--blue { background: var(--teal); color: #fff; }
+@media (min-width: 861px) {
+  .pkgcard--flag-blue, .mcard--flag-blue { transform: translateY(-12px); }
+  .pkgcard--flag-blue:hover, .mcard--flag-blue:hover { transform: translateY(-16px); }
+}
+
+/* "Best seller" chip on the home package index */
+.tier__best {
+  display: inline-block; margin-left: 0.6rem; vertical-align: middle;
+  font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--teal); color: #fff; padding: 0.2rem 0.5rem; border-radius: 5px; font-weight: 700;
+}
