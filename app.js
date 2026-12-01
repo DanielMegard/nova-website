@@ -1,0 +1,136 @@
+/* ==========================================================================
+   NOVA Car Detailing — app.js
+   Progressive enhancement only. The site works fully without JavaScript.
+   All motion respects prefers-reduced-motion.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var cfg = window.NOVA_CONFIG || {};
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- Hydrate contact + booking from config -------------------- */
+  // Static fallbacks already live in the HTML; this keeps config the one
+  // source of truth and flips booking mode in a single edit.
+  function sms() {
+    var b = cfg.smsBody ? ("?&body=" + encodeURIComponent(cfg.smsBody)) : "";
+    return (cfg.smsHref || "sms:") + b;
+  }
+  $$("[data-tel]").forEach(function (a) { if (cfg.phoneHref) a.setAttribute("href", cfg.phoneHref); });
+  $$("[data-sms]").forEach(function (a) { a.setAttribute("href", sms()); });
+  $$("[data-email]").forEach(function (a) { if (cfg.email) a.setAttribute("href", "mailto:" + cfg.email); });
+  $$("[data-phone-text]").forEach(function (el) { if (cfg.phoneDisplay) el.textContent = cfg.phoneDisplay; });
+  $$("[data-email-text]").forEach(function (el) { if (cfg.email) el.textContent = cfg.email; });
+
+  var bk = cfg.booking || {};
+  $$("[data-book]").forEach(function (a) {
+    if (bk.enabled && bk.url) {
+      a.setAttribute("href", bk.url);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+      if (!a.hasAttribute("data-book-keeplabel") && bk.label) a.textContent = bk.label;
+    } else {
+      var target = a.getAttribute("data-book");
+      if (!target) {
+        // Offline: scroll in-page if the booking section is on this page,
+        // otherwise route to it on the home page.
+        var anchor = bk.anchor || "index.html#book";
+        var hash = anchor.indexOf("#") > -1 ? anchor.split("#")[1] : "book";
+        target = document.getElementById(hash) ? "#" + hash : anchor;
+      }
+      a.setAttribute("href", target);
+    }
+  });
+
+  /* ---------- Footer year ---------------------------------------------- */
+  var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+
+  /* ---------- Masthead condense on scroll ------------------------------ */
+  var mast = $("#mast");
+  if (mast) {
+    var onScroll = function () { mast.classList.toggle("is-scrolled", window.scrollY > 20); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  /* ---------- Mobile menu ---------------------------------------------- */
+  var toggle = $("#navToggle"), mob = $("#mobnav");
+  if (toggle && mast && mob) {
+    var setOpen = function (open) {
+      mast.setAttribute("data-open", String(open));
+      mob.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+    toggle.addEventListener("click", function () { setOpen(mast.getAttribute("data-open") !== "true"); });
+    mob.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mast.getAttribute("data-open") === "true") { setOpen(false); toggle.focus(); }
+    });
+  }
+
+  /* ---------- Scroll reveal -------------------------------------------- */
+  var reveals = $$("[data-reveal]");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  } else {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
+    reveals.forEach(function (el) { ro.observe(el); });
+  }
+
+  /* ---------- Count-up stats ------------------------------------------- */
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var suffix = el.getAttribute("data-suffix") || "";
+    var prefix = el.getAttribute("data-prefix") || "";
+    if (reduce) { el.textContent = prefix + target.toLocaleString() + suffix; return; }
+    var t0 = performance.now(), dur = 1500;
+    (function tick(now) {
+      var p = Math.min((now - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.floor(e * target).toLocaleString() + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = prefix + target.toLocaleString() + suffix;
+    })(performance.now());
+  }
+  var counters = $$("[data-count]");
+  if (counters.length) {
+    if (!("IntersectionObserver" in window)) counters.forEach(countUp);
+    else {
+      var co = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } });
+      }, { threshold: 0.6 });
+      counters.forEach(function (el) { co.observe(el); });
+    }
+  }
+
+  /* ---------- Before / After slider ------------------------------------ */
+  var ba = $("#ba");
+  if (ba) {
+    var before = $(".ba__before", ba), handle = $(".ba__handle", ba);
+    var dragging = false;
+    function set(pct) {
+      pct = Math.max(0, Math.min(100, pct));
+      before.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
+      handle.style.left = pct + "%";
+      handle.setAttribute("aria-valuenow", String(Math.round(pct)));
+    }
+    function pctFrom(x) { var r = ba.getBoundingClientRect(); return ((x - r.left) / r.width) * 100; }
+    ba.addEventListener("pointerdown", function (e) { dragging = true; ba.setPointerCapture && ba.setPointerCapture(e.pointerId); set(pctFrom(e.clientX)); handle.focus(); });
+    ba.addEventListener("pointermove", function (e) { if (dragging) set(pctFrom(e.clientX)); });
+    window.addEventListener("pointerup", function () { dragging = false; });
+    handle.addEventListener("keydown", function (e) {
+      var n = parseFloat(handle.getAttribute("aria-valuenow")) || 50;
+      if (e.key === "ArrowLeft") { set(n - 4); e.preventDefault(); }
+      else if (e.key === "ArrowRight") { set(n + 4); e.preventDefault(); }
+      else if (e.key === "Home") { set(0); e.preventDefault(); }
+      else if (e.key === "End") { set(100); e.preventDefault(); }
+    });
+    set(50);
+  }
+})();
