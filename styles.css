@@ -233,7 +233,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .mast__phone .ico { color: var(--teal-bri); }
 .mast__phone:hover { color: var(--teal-bri); }
 
-.mast__toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; }
+.mast__toggle { display: none; flex-direction: column; width: 44px; height: 44px; align-items: center; justify-content: center; }
 .mast__toggle span { display: block; width: 22px; height: 2px; background: var(--text); position: relative; transition: transform 0.3s var(--ease), opacity 0.2s var(--ease); }
 .mast__toggle span + span { margin-top: 5px; }
 .mast[data-open="true"] .mast__toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -407,17 +407,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
     var(--ink-2);
 }
 .area__map::before { /* faint grid */
-  content: ""; position: absolute; inset: 0; opacity: 0.5;
+  content: ""; position: absolute; inset: 0; opacity: 0.28;
   background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
   background-size: 40px 40px; -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 34%, transparent 78%); mask-image: radial-gradient(circle at 50% 46%, #000 34%, transparent 78%);
 }
-.area__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.area__county { fill: var(--teal-wash); stroke: var(--teal); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.area__dot { fill: var(--teal); }
-.area__ping { fill: var(--teal); opacity: 0.45; transform-box: fill-box; transform-origin: center; animation: areaPing 2.8s var(--ease) infinite; }
-@keyframes areaPing { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(4); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .area__ping { display: none; } }
-.area__svg text { fill: var(--text); font-family: var(--mono); font-size: 3.6px; letter-spacing: 0.1em; text-anchor: middle; }
+.area__map-img { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* ----------------------------- FAQ -------------------------------------- */
 .faq { display: grid; gap: 0.6rem; }
