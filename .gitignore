@@ -1,2 +1,7 @@
 .claude/
 project-xml.txt
+
+.agents/
+.codex/
+__pycache__/
+*.pyc
