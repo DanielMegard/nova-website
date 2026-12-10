@@ -5,3 +5,6 @@ project-xml.txt
 .codex/
 __pycache__/
 *.pyc
+
+# Full-res promo photo originals (optimized copies live in assets/img/work)
+Resources/NOVA Promo Photos/
