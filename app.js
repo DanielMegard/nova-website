@@ -134,3 +134,39 @@
     set(50);
   }
 })();
+
+/* ---------- Design pass v3: sub-nav highlight + dock auto-hide ---------- */
+(function () {
+  "use strict";
+  if (!("IntersectionObserver" in window)) return;
+
+  // Highlight the in-page section currently being read
+  var links = Array.prototype.slice.call(document.querySelectorAll(".subnav a[href^='#']"));
+  if (links.length) {
+    var map = {};
+    links.forEach(function (a) { var t = document.getElementById(a.getAttribute("href").slice(1)); if (t) map[t.id] = a; });
+    var current = null;
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var a = map[e.target.id];
+        if (!a || a === current) return;
+        if (current) current.removeAttribute("aria-current");
+        a.setAttribute("aria-current", "true");
+        current = a;
+        var bar = a.parentElement;
+        if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: a.offsetLeft - 16, behavior: "smooth" });
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    Object.keys(map).forEach(function (id) { so.observe(document.getElementById(id)); });
+  }
+
+  // Hide the floating Call/Text bar while the page's own contact section is visible
+  var dock = document.querySelector(".dock");
+  var cta = document.querySelector(".cta");
+  if (dock && cta) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { dock.classList.toggle("is-hidden", e.isIntersecting); });
+    }, { threshold: 0.25 }).observe(cta);
+  }
+})();

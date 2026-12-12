@@ -90,11 +90,25 @@
         <p class="kick" data-reveal>Detailing · 2027 packages</p>
         <h1 class="h1" data-reveal data-reveal-d="1">Find your perfect detail.</h1>
         <p class="lede" data-reveal data-reveal-d="2">Three packages, each building on the last — so you get exactly the shine you want at a price that makes sense. Every listed price is a starting point, and every quote is free.</p>
+        <ul class="facts" data-reveal data-reveal-d="3">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Free, exact quotes</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Prices shown are starting points</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Any extra condition charges explained before we start</li>
+        </ul>
       </div>
     </header>
+    <nav class="subnav" aria-label="On this page">
+      <div class="wrap wrap--wide subnav__inner">
+        <a href="#packages">Packages</a>
+        <a href="#compare">Compare</a>
+        <a href="#addons">Add-ons</a>
+        <a href="#condition">Condition pricing</a>
+        <a href="#policies">Policies</a>
+      </div>
+    </nav>
 
     <!-- ===== Package cards ===== -->
-    <section class="section">
+    <section class="section" id="packages">
       <div class="wrap wrap--wide">
         <div class="pkgcards">
           <!-- Spruce Up -->
@@ -158,7 +172,7 @@
     </section>
 
     <!-- ===== Comparison matrix ===== -->
-    <section class="section section--alt">
+    <section class="section section--alt" id="compare">
       <div class="wrap">
         <header class="shead" data-reveal>
           <p class="kick">At a glance</p>
@@ -220,7 +234,7 @@
     </section>
 
     <!-- ===== Vehicle condition pricing ===== -->
-    <section class="section section--alt">
+    <section class="section section--alt" id="condition">
       <div class="wrap">
         <header class="shead" data-reveal>
           <p class="kick">Vehicle condition pricing</p>
@@ -243,7 +257,7 @@
     </section>
 
     <!-- ===== Appointment policies ===== -->
-    <section class="section">
+    <section class="section" id="policies">
       <div class="wrap">
         <div class="grid-2" style="align-items:center">
           <div data-reveal>
@@ -329,10 +343,10 @@
     </div>
   </footer>
 
-  <div class="dock">
-    <a class="is-call" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call</a>
-    <a class="is-text" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text</a>
-  </div>
+  <nav class="dock" aria-label="Quick contact">
+    <a class="is-call" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a>
+    <a class="is-text" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
+  </nav>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
