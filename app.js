@@ -169,4 +169,20 @@
       es.forEach(function (e) { dock.classList.toggle("is-hidden", e.isIntersecting); });
     }, { threshold: 0.25 }).observe(cta);
   }
+
+  // Floating back-to-top circle: appears after scrolling down a screen
+  var totop = document.querySelector(".totop");
+  if (totop) {
+    totop.hidden = false;
+    var onScroll = function () {
+      totop.classList.toggle("is-visible", window.scrollY > window.innerHeight * 0.8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    totop.addEventListener("click", function (e) {
+      e.preventDefault();
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+  }
 })();

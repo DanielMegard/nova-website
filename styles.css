@@ -1138,3 +1138,19 @@ html:has(.subnav) { scroll-padding-top: calc(var(--mast-h) + 64px); }
   .matrix tbody th { font-size: 0.82rem; padding-left: 0.75rem; }
   .matrix thead th .p { font-size: 0.68rem; }
 }
+
+/* ----------------------------- Floating back-to-top --------------------- */
+.totop {
+  position: fixed; right: clamp(1rem, 3vw, 1.75rem); bottom: clamp(1rem, 3vw, 1.75rem); z-index: 850;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  color: var(--text); background: rgba(15,19,27,0.92); border: 1px solid var(--line-3);
+  box-shadow: var(--shadow-1); backdrop-filter: blur(10px);
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background 0.2s, color 0.2s;
+}
+.totop[hidden] { display: none; }
+.totop.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { background: var(--teal-bri); color: #031418; }
+.totop:focus-visible { outline: 2px solid var(--gold-bri); outline-offset: 3px; }
+@media (max-width: 860px) { .totop { bottom: 5.25rem; } } /* clear the Call/Text dock */
+@media (prefers-reduced-motion: reduce) { .totop { transition: none; transform: none; } }
