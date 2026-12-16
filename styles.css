@@ -1145,12 +1145,13 @@ html:has(.subnav) { scroll-padding-top: calc(var(--mast-h) + 64px); }
   display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
   color: var(--text); background: rgba(15,19,27,0.92); border: 1px solid var(--line-3);
   box-shadow: var(--shadow-1); backdrop-filter: blur(10px);
-  opacity: 0; transform: translateY(8px); pointer-events: none;
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background 0.2s, color 0.2s;
+  opacity: 0; transform: translateY(8px); pointer-events: none; visibility: hidden;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s, background 0.2s, color 0.2s;
 }
 .totop[hidden] { display: none; }
-.totop.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.totop.is-visible { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
 .totop:hover { background: var(--teal-bri); color: #031418; }
 .totop:focus-visible { outline: 2px solid var(--gold-bri); outline-offset: 3px; }
 @media (max-width: 860px) { .totop { bottom: 5.25rem; } } /* clear the Call/Text dock */
 @media (prefers-reduced-motion: reduce) { .totop { transition: none; transform: none; } }
+/* note: with transition none, visibility toggles instantly */
