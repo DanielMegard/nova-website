@@ -251,7 +251,7 @@ main { position: relative; z-index: 1; background: var(--ground); border-radius:
 .foot__social svg { width: 21px; height: 21px; fill: currentColor; }
 .foot__word { width: 100%; height: auto; margin: clamp(2.5rem, 5vw, 4rem) 0 1.5rem; object-fit: contain; opacity: 0.16; }
 .foot__end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 2rem; color: rgba(255,255,255,0.75); font-size: 0.95rem; padding-right: 4.5rem; }
-@media (min-width: 900px) { .foot__grid { grid-template-columns: 2fr 1fr 1fr 1.4fr; } .foot__grid > div:first-child, .foot__grid > div:last-child { grid-column: auto; } .foot__word { max-height: 34vh; } }
+@media (min-width: 900px) { .foot__grid { grid-template-columns: 2fr 1fr 1fr minmax(max-content, 1.4fr); } .foot__grid > div:first-child, .foot__grid > div:last-child { grid-column: auto; } .foot__word { max-height: 34vh; } }
 @media (min-width: 900px) and (min-height: 760px) { .foot { position: sticky; bottom: 0; } }
 
 /* The font shorthand resets width, so the Expanded cut is set here */
@@ -278,11 +278,14 @@ main { position: relative; z-index: 1; background: var(--ground); border-radius:
 @media (max-width: 520px) {
   .badge { margin: 6px; padding-inline: 0.9rem; }
   .reach a { padding: 1.2rem 1rem; }
-  .reach .mailtxt { font-size: clamp(0.85rem, 4.2vw, 1.1rem); }
+  .reach .mailtxt { font-size: clamp(0.8rem, 3.8vw, 1.1rem); }
   .reach a[data-email] .ico { display: none; }
 }
 @media (max-width: 520px) { .reach a[data-email] { grid-template-columns: 1fr; } }
-@media (max-width: 350px) { .badge h2 { font-size: 1.5rem; } .reach a { padding-inline: 0.8rem; } .reach .mailtxt { font-size: 0.8rem; } }
+/* Keeps the email on one line: its own row on smaller desktops, slightly smaller text on large ones */
+@media (min-width: 900px) and (max-width: 1359px) { .reach { grid-template-columns: repeat(2, 1fr); } .reach a[data-email] { grid-column: 1 / -1; } }
+@media (min-width: 1360px) { .reach .mailtxt { font-size: 1rem; } }
+@media (max-width: 350px) { .badge h2 { font-size: 1.5rem; } .reach a { padding-inline: 0.8rem; } .reach .mailtxt { font-size: 0.75rem; } }
 
 /* ==========================================================================
    Inner pages: Detailing, Memberships, Our Work
