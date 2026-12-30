@@ -102,9 +102,10 @@
     <!-- Hero -->
     <section class="hero">
       <picture>
-        <source type="image/webp" srcset="assets/img/polish-800.webp 800w, assets/img/polish-1280.webp 1280w, assets/img/polish-1920.webp 1920w" sizes="100vw" />
-        <img class="hero__img" src="assets/img/polish-1280.jpg" srcset="assets/img/polish-800.jpg 800w, assets/img/polish-1280.jpg 1280w, assets/img/polish-1920.jpg 1920w" sizes="100vw" alt="A NOVA detailer machine-polishing the hood of a black car under studio lighting" width="1920" height="1280" fetchpriority="high" />
+        <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1280.webp 1280w, assets/img/hero-1920.webp 1920w" sizes="100vw" />
+        <img class="hero__img" src="assets/img/hero-1280.jpg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1280.jpg 1280w, assets/img/hero-1920.jpg 1920w" sizes="100vw" alt="A gloved hand wiping a glossy black car hood with a microfiber towel" width="1920" height="1080" fetchpriority="high" />
       </picture>
+        <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <div class="wrap">
         <h1>A showroom shine, delivered to your driveway.</h1>
         <p class="hero__sub">Skip the detail shop. We bring the pro-grade tools and premium products to your home or office.</p>
@@ -113,6 +114,7 @@
           <a class="txt" href="#results">See the transformation</a>
         </div>
       </div>
+      <button class="hero__pause" type="button" aria-label="Pause background video" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="a" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="b" d="M8 5l11 7-11 7z"/></svg></button>
     </section>
 
     <div class="proof"><ul class="wrap">
