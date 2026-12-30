@@ -185,4 +185,40 @@
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     });
   }
+
+  // Hero video: the still photo shows first, and stays if motion or data is turned down.
+  // Loaded whole, because the host doesn't send files in parts and Safari needs that to play a linked video.
+  var film = document.querySelector(".hero__video");
+  var saving = navigator.connection && navigator.connection.saveData;
+  if (film && window.fetch && !saving && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var hold = document.querySelector(".hero__pause");
+    var stopped = false, inView = true;
+    var run = function () {
+      if (stopped || !inView) { film.pause(); return; }
+      var p = film.play();
+      // Some browsers refuse at first, such as in a background tab or to save power, so this tries again below.
+      if (p) p.catch(function () {});
+    };
+    var again = function () { if (film.src && film.paused && !document.hidden) run(); };
+    ["visibilitychange", "pointerdown", "keydown", "scroll"].forEach(function (n) { document.addEventListener(n, again, { passive: true }); });
+    var getFilm = function () {
+      fetch("assets/video/hero-" + (window.innerWidth <= 800 ? "720" : "1080") + ".mp4").then(function (r) {
+        if (!r.ok) throw new Error("No video");
+        return r.blob();
+      }).then(function (b) {
+        film.muted = true;
+        film.src = URL.createObjectURL(b);
+        film.addEventListener("playing", function () { film.classList.add("is-on"); hold.hidden = false; }, { once: true });
+        new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; run(); }).observe(film);
+        run();
+      }).catch(function () {});
+    };
+    hold.addEventListener("click", function () {
+      stopped = !stopped;
+      hold.classList.toggle("is-stopped", stopped);
+      hold.setAttribute("aria-label", stopped ? "Play background video" : "Pause background video");
+      run();
+    });
+    if (document.readyState === "complete") getFilm(); else window.addEventListener("load", getFilm);
+  }
 })();
