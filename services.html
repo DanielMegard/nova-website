@@ -21,7 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="fresh.css" />
+  <script>document.documentElement.classList.add("js")</script>
 
   <script type="application/ld+json">
   {
@@ -37,7 +38,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.3 7H4v.6l8 5.4 8-5.4V7h-.3z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1C13 8.5 15.5 11 23 12 15.5 13 13 15.5 12 23 11 15.5 8.5 13 1 12 8.5 11 11 8.5 12 1Z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.3 16.5 5 12.2 3.6 13.6 9.3 19.3 20.4 8.2 19 6.8z"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></symbol>
@@ -45,59 +46,39 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z"/></symbol>
   </svg>
 
-  <!-- ===== Masthead ===== -->
   <header class="mast" id="mast" data-open="false">
-    <div class="wrap wrap--wide mast__inner">
-      <a href="index.html" class="brand" aria-label="NOVA Car Detailing — home">
-        <img class="brand__logo" src="assets/nova-logo.svg?v=2" width="460" height="183" alt="" />
-      </a>
-      <nav class="mast__nav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="services.html" aria-current="page">Detailing</a>
-        <a href="memberships.html">Memberships</a>
-        <a href="our-work.html">Our Work</a>
-      </nav>
+    <div class="mast__inner">
+      <a href="index.html" class="brand" aria-label="NOVA Car Detailing, home"><img class="brand__logo" src="assets/nova-logo.svg?v=2" width="460" height="183" alt="" /></a>
+      <nav class="mast__nav" aria-label="Primary"><a href="index.html">Home</a><a href="services.html" aria-current="page">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a></nav>
       <div class="mast__actions">
-        <a class="mast__phone" data-tel href="tel:+19808885780" aria-label="Call NOVA at (980) 888-5780">
-          <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
-          <span data-phone-text>(980) 888-5780</span>
-        </a>
-        <a class="btn btn--accent" data-book data-book-keeplabel href="index.html#book">Get a free quote</a>
-        <button class="mast__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobnav">
-          <span></span><span></span><span></span>
-        </button>
+        <a class="mast__phone" data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a>
+        <a class="go" data-book data-book-keeplabel href="#book">Get a free quote <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+        <button class="mast__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobnav"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
-
   <nav class="mobnav" id="mobnav" aria-label="Mobile">
-    <a href="index.html"><span>01</span>Home</a>
-    <a href="services.html"><span>02</span>Detailing</a>
-    <a href="memberships.html"><span>03</span>Memberships</a>
-    <a href="our-work.html"><span>04</span>Our Work</a>
-    <div class="mobnav__foot">
-      <a class="btn btn--accent btn--lg" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call <span data-phone-text>(980) 888-5780</span></a>
-      <a class="btn btn--line btn--lg" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
-    </div>
+    <a href="index.html">Home</a><a href="services.html" aria-current="page">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a>
+    <div class="mobnav__foot"><a class="go go--ink" data-book data-book-keeplabel href="#book">Get a free quote <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
   </nav>
 
   <main id="main">
     <!-- ===== Page header ===== -->
-    <header class="phead">
-      <div class="phead__glow" aria-hidden="true"></div>
-      <div class="wrap">
-        <p class="kick" data-reveal>Detailing · 2027 packages</p>
-        <h1 class="h1" data-reveal data-reveal-d="1">Find your perfect detail.</h1>
-        <p class="lede" data-reveal data-reveal-d="2">Three packages, each building on the last — so you get exactly the shine you want at a price that makes sense. Every listed price is a starting point, and every quote is free.</p>
-        <ul class="facts" data-reveal data-reveal-d="3">
+    <header class="phead on-dark">
+      <div class="phead__txt">
+        <p class="label">Detailing · 2027 packages</p>
+        <h1 class="big">Find your perfect detail.</h1>
+        <p class="lede">Three packages, each building on the last — so you get exactly the shine you want at a price that makes sense. Every listed price is a starting point, and every quote is free.</p>
+        <ul class="facts">
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Free, exact quotes</li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Prices shown are starting points</li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Any extra condition charges explained before we start</li>
         </ul>
       </div>
+      <div class="phead__img"><picture><source type="image/webp" srcset="assets/img/work/wheel-detail-640.webp 640w, assets/img/work/wheel-detail-1200.webp 1200w" sizes="(max-width:900px) 100vw, 45vw" /><img src="assets/img/work/wheel-detail-1200.jpg" srcset="assets/img/work/wheel-detail-640.jpg 640w, assets/img/work/wheel-detail-1200.jpg 1200w" sizes="(max-width:900px) 100vw, 45vw" alt="Close-up of a glossy black alloy wheel with a freshly dressed tire" width="1200" height="1600" fetchpriority="high" /></picture></div>
     </header>
     <nav class="subnav" aria-label="On this page">
-      <div class="wrap wrap--wide subnav__inner">
+      <div class="wrap subnav__inner">
         <a href="#packages">Packages</a>
         <a href="#compare">Compare</a>
         <a href="#addons">Add-ons</a>
@@ -107,15 +88,15 @@
     </nav>
 
     <!-- ===== Package cards ===== -->
-    <section class="section" id="packages">
-      <div class="wrap wrap--wide">
-        <div class="pkgcards">
+    <section class="sec" id="packages">
+      <div class="wrap">
+        <div class="tiers">
           <!-- Spruce Up -->
-          <article class="pkgcard" id="spruce-up" data-reveal>
-            <h2 class="pkgcard__name">The Spruce Up</h2>
-            <p class="pkgcard__tag">A top-to-bottom clean, inside and out — the perfect reset for any car.</p>
-            <div class="pkgcard__price"><span class="from">Starting at</span><span class="amt">$250</span><span class="why">Final price depends on vehicle size and condition.</span></div>
-            <ul class="pkgcard__list">
+          <article class="tier" id="spruce-up" data-reveal>
+            <h2 class="tier__name">The Spruce Up</h2>
+            <p class="tier__tag">A top-to-bottom clean, inside and out — the perfect reset for any car.</p>
+            <div class="tier__price"><span class="from">Starting at</span><span class="amt">$250</span><span class="why">Final price depends on vehicle size and condition.</span></div>
+            <ul class="tier__list">
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Exterior hand wash and dry</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Wheel and tire cleaning</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Tire shine</li>
@@ -127,59 +108,55 @@
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Cleaning of applicable plastics, vinyl and leather</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Appropriate interior fabric steaming</li>
             </ul>
-            <div class="pkgcard__cta"><a class="btn btn--line" data-book data-book-keeplabel href="index.html#book">Book The Spruce Up</a></div>
+            <div class="tier__cta"><a class="go go--ink" data-book data-book-keeplabel href="#book">Book The Spruce Up <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
           </article>
 
           <!-- Premium -->
-          <article class="pkgcard pkgcard--flag-blue" id="premium" data-reveal data-reveal-d="1">
-            <span class="pkgcard__flag pkgcard__flag--blue">Best seller</span>
-            <h2 class="pkgcard__name">The Premium</h2>
-            <p class="pkgcard__tag">A deeper clean, smoother paint, and a wax that keeps it glossy for weeks.</p>
-            <div class="pkgcard__price"><span class="from">Starting at</span><span class="amt">$400</span><span class="why">Final price depends on vehicle size and condition.</span></div>
-            <ul class="pkgcard__list">
+          <article class="tier tier--best on-dark" id="premium" data-reveal data-reveal-d="1">
+            <span class="tier__flag tier__flag--blue">Best seller</span>
+            <h2 class="tier__name">The Premium</h2>
+            <p class="tier__tag">A deeper clean, smoother paint, and a wax that keeps it glossy for weeks.</p>
+            <div class="tier__price"><span class="from">Starting at</span><span class="amt">$400</span><span class="why">Final price depends on vehicle size and condition.</span></div>
+            <ul class="tier__list">
               <li class="inherit"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Everything in The Spruce Up</li>
             </ul>
-            <p class="pkgcard__adds">Premium adds</p>
-            <ul class="pkgcard__list">
+            <p class="tier__adds">Premium adds</p>
+            <ul class="tier__list">
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Clay bar treatment</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Hand-applied wax protection</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Black exterior trim restoration</li>
             </ul>
-            <div class="pkgcard__cta"><a class="btn btn--accent" data-book data-book-keeplabel href="index.html#book">Book The Premium</a></div>
+            <div class="tier__cta"><a class="go" data-book data-book-keeplabel href="#book">Book The Premium <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
           </article>
 
           <!-- Signature -->
-          <article class="pkgcard pkgcard--flag" id="signature" data-reveal data-reveal-d="2">
-            <span class="pkgcard__flag">Show car ready</span>
-            <h2 class="pkgcard__name">The Signature</h2>
-            <p class="pkgcard__tag">Everything we offer, in one showroom-worthy detail. Nothing left out.</p>
-            <div class="pkgcard__price"><span class="from">Starting at</span><span class="amt">$575</span><span class="why">Final price depends on vehicle size and condition.</span></div>
-            <ul class="pkgcard__list">
+          <article class="tier tier--flag" id="signature" data-reveal data-reveal-d="2">
+            <span class="tier__flag">Show car ready</span>
+            <h2 class="tier__name">The Signature</h2>
+            <p class="tier__tag">Everything we offer, in one showroom-worthy detail. Nothing left out.</p>
+            <div class="tier__price"><span class="from">Starting at</span><span class="amt">$575</span><span class="why">Final price depends on vehicle size and condition.</span></div>
+            <ul class="tier__list">
               <li class="inherit"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Everything in The Premium</li>
             </ul>
-            <p class="pkgcard__adds">Signature adds</p>
-            <ul class="pkgcard__list">
+            <p class="tier__adds">Signature adds</p>
+            <ul class="tier__list">
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Engine bay detailing</li>
               <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> UV-protective treatment of compatible interior surfaces</li>
             </ul>
-            <div class="pkgcard__cta"><a class="btn btn--line" data-book data-book-keeplabel href="index.html#book">Book The Signature</a></div>
+            <div class="tier__cta"><a class="go go--ink" data-book data-book-keeplabel href="#book">Book The Signature <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
           </article>
         </div>
 
-        <p class="note" style="margin-top:1.25rem">Interior UV protection applies to suitable dashboards, door panels, plastics, vinyl and applicable trim. It does not apply to screens, pedals, controls, fabric, or every interior material.</p>
+        <p class="note">Interior UV protection applies to suitable dashboards, door panels, plastics, vinyl and applicable trim. It does not apply to screens, pedals, controls, fabric, or every interior material.</p>
       </div>
     </section>
 
     <!-- ===== Comparison matrix ===== -->
-    <section class="section section--alt" id="compare">
+    <section class="sec sec--alt" id="compare">
       <div class="wrap">
-        <header class="shead" data-reveal>
-          <p class="kick">At a glance</p>
-          <h2 class="h2">See exactly what you get.</h2>
-          <p class="lede">Each tier includes everything before it — so moving up is easy. Here's what changes as you climb.</p>
-        </header>
+        <header class="head" data-reveal><div><h2 class="big">See exactly what you get.</h2></div><p class="lede">Each tier includes everything before it — so moving up is easy. Here's what changes as you climb.</p></header>
 
-        <div class="matrix-wrap" data-reveal style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="matrix-wrap" data-reveal>
           <table class="matrix">
             <caption class="sr-only">What each detailing package includes</caption>
             <thead>
@@ -202,20 +179,16 @@
             </tbody>
           </table>
         </div>
-        <p class="note" style="margin-top:1rem">All prices are starting prices and vary with vehicle size and condition.</p>
+        <p class="note">All prices are starting prices and vary with vehicle size and condition.</p>
       </div>
     </section>
 
     <!-- ===== Add-ons ===== -->
-    <section class="section" id="addons">
+    <section class="sec" id="addons">
       <div class="wrap">
-        <header class="shead" data-reveal>
-          <p class="kick">Optional upgrades</p>
-          <h2 class="h2">Make it exactly yours.</h2>
-          <p class="lede">Add a little extra where your car needs it most. These are optional upgrades — separate from the condition pricing below.</p>
-        </header>
+        <header class="head" data-reveal><div><h2 class="big">Make it exactly yours.</h2></div><p class="lede">Add a little extra where your car needs it most. These are optional upgrades — separate from the condition pricing below.</p></header>
 
-        <div class="rows" data-reveal style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="rows" data-reveal>
           <div class="rows__item">
             <div><div class="n">Interior shampoo &amp; extraction</div><div class="d">Deep shampoo and extraction of carpets and upholstery. Not included in any package or standard monthly membership.</div></div>
             <div class="p">+$150</div>
@@ -229,20 +202,16 @@
             <div class="p ask">Priced per vehicle</div>
           </div>
         </div>
-        <p class="note" style="margin-top:1rem">Our add-on catalog is growing — call or text for anything you don't see listed.</p>
+        <p class="note">Our add-on catalog is growing — call or text for anything you don't see listed.</p>
       </div>
     </section>
 
     <!-- ===== Vehicle condition pricing ===== -->
-    <section class="section section--alt" id="condition">
+    <section class="sec sec--alt" id="condition">
       <div class="wrap">
-        <header class="shead" data-reveal>
-          <p class="kick">Vehicle condition pricing</p>
-          <h2 class="h2">Honest pricing, zero surprises.</h2>
-          <p class="lede">Some conditions take extra time, specialized products, or work beyond a standard detail. When they apply, we walk you through the added cost up front — always before we start, never at the end.</p>
-        </header>
+        <header class="head" data-reveal><div><p class="label">Vehicle condition pricing</p><h2 class="big">Honest pricing, zero surprises.</h2></div><p class="lede">Some conditions take extra time, specialized products, or work beyond a standard detail. When they apply, we walk you through the added cost up front — always before we start, never at the end.</p></header>
 
-        <div class="rows" data-reveal style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="rows" data-reveal>
           <div class="rows__item"><div class="n">Excessive pet hair removal</div><div class="p">$50–$100+</div></div>
           <div class="rows__item"><div class="n">Excessive interior grime or heavy buildup</div><div class="p">$50–$100+</div></div>
           <div class="rows__item"><div class="n">Excessive sand removal</div><div class="p">$50–$100+</div></div>
@@ -252,17 +221,17 @@
           <div class="rows__item"><div class="n">Excessive mud or debris removal</div><div class="p">$40–$80+</div></div>
           <div class="rows__item"><div class="n">Tree sap / stubborn exterior contamination</div><div class="p">$50–$100+</div></div>
         </div>
-        <p class="note" style="margin-top:1rem">These charges reflect additional labor and materials. We don't guarantee complete removal of stains, mold, or restoration of damaged surfaces — we'll always tell you honestly what's achievable before we start.</p>
+        <p class="note">These charges reflect additional labor and materials. We don't guarantee complete removal of stains, mold, or restoration of damaged surfaces — we'll always tell you honestly what's achievable before we start.</p>
       </div>
     </section>
 
     <!-- ===== Appointment policies ===== -->
-    <section class="section" id="policies">
+    <section class="sec" id="policies">
       <div class="wrap">
-        <div class="grid-2" style="align-items:center">
+        <div class="grid-2">
           <div data-reveal>
-            <p class="kick">Appointment policies</p>
-            <h2 class="h2">Simple scheduling terms.</h2>
+            <p class="label">Appointment policies</p>
+            <h2 class="big">Simple scheduling terms.</h2>
             <p class="lede">We hold your time slot and plan our day around it. These terms keep scheduling fair for everyone — and are separate from vehicle-condition pricing.</p>
           </div>
           <div class="callout" data-reveal data-reveal-d="1">
@@ -282,70 +251,43 @@
     </section>
 
     <!-- ===== CTA ===== -->
-    <section class="section cta">
-      <div class="cta__glow" aria-hidden="true"></div>
-      <div class="wrap cta__inner" data-reveal>
-        <p class="kick kick--plain" style="justify-content:center">Ready to book</p>
-        <h2 class="cta__title">Not sure which to pick? <span class="accent">We'll help.</span></h2>
-        <p class="lede" style="margin-inline:auto">Tell us your vehicle and its condition — we'll recommend the perfect package and send a free, exact quote.</p>
-        <div class="cta__actions">
-          <a class="btn btn--accent btn--lg" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call <span data-phone-text>(980) 888-5780</span></a>
-          <a class="btn btn--line btn--lg" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
+    <section class="book cta sec" id="book">
+      <div class="wrap"><div class="badge on-dark">
+        <header class="head" data-reveal>
+          <h2 class="big">Not sure which to pick? We'll help.</h2>
+          <p class="lede">Tell us your vehicle and its condition — we'll recommend the perfect package and send a free, exact quote.</p>
+        </header>
+        <div class="reach" data-reveal>
+          <a data-tel href="tel:+19808885780"><span data-phone-text>(980) 888-5780</span><small>Call: the fastest way to a quote</small><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></a>
+          <a data-sms href="sms:+19808885780"><span>Text us anytime</span><small>Share your vehicle &amp; location</small><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg></a>
+          <a data-email href="mailto:novatothemoon18@gmail.com"><span class="mailtxt" data-email-text>novatothemoon18@gmail.com</span><small>For longer questions</small><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a>
         </div>
-        <p class="cta__fine">Online booking launching soon · Fully insured · Charlotte, NC</p>
-      </div>
+        <p class="badge__fine">Online booking launching soon · Fully insured · Charlotte, NC</p>
+      </div></div>
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
   <footer class="foot">
-    <div class="wrap wrap--wide">
+    <div class="wrap">
       <div class="foot__grid">
-        <div class="foot__brand">
-          <a href="index.html" class="brand" aria-label="NOVA Car Detailing — home">
-            <img class="brand__logo" src="assets/nova-logo.svg?v=2" width="460" height="183" alt="" />
-          </a>
-          <p>The shine your car deserves — brought to your driveway across Charlotte &amp; Mecklenburg County since 2018.</p>
-          <a class="foot__phone" data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a>
-          <div class="foot__social">
+        <div><p class="lede" style="color:#fff">The shine your car deserves, brought to your driveway across Charlotte &amp; Mecklenburg County since 2018.</p><div class="foot__social">
             <a href="https://www.instagram.com/novacardetailing/" target="_blank" rel="noopener" aria-label="NOVA on Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.44.36 1.06.42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.44.17-1.06.36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.17-.44-.36-1.06-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.44-.17 1.06-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.14 0-3.5 0-4.74.07-.9.04-1.38.2-1.7.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.12.32-.28.8-.32 1.7C3.42 9.1 3.4 9.46 3.4 12s0 2.9.07 4.14c.04.9.2 1.38.32 1.7.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.12.8.28 1.7.32 1.24.07 1.6.07 4.74.07s3.5 0 4.74-.07c.9-.04 1.38-.2 1.7-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.12-.32.28-.8.32-1.7.07-1.24.07-1.6.07-4.14s0-2.9-.07-4.14c-.04-.9-.2-1.38-.32-1.7-.17-.43-.37-.74-.69-1.06-.32-.32-.63-.52-1.06-.69-.32-.12-.8-.28-1.7-.32C15.5 4 15.14 4 12 4zm0 3.06A4.94 4.94 0 1 0 12 17a4.94 4.94 0 0 0 0-9.88zm0 8.14A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zm6.3-8.34a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg></a>
             <a href="https://www.facebook.com/novacardetails/" target="_blank" rel="noopener" aria-label="NOVA on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.54-1.5h1.64V3.6c-.28-.04-1.25-.12-2.38-.12-2.35 0-3.96 1.44-3.96 4.08v2.27H7.9V13h2.47v8z"/></svg></a>
             <a href="https://www.linkedin.com/in/daymond-turner-2a64a6168" target="_blank" rel="noopener" aria-label="Daymond Turner on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.3 8.4h3.3V21H3.3zM9.4 8.4h3.16v1.72h.05c.44-.83 1.52-1.7 3.12-1.7 3.34 0 3.96 2.2 3.96 5.06V21h-3.3v-5.8c0-1.38-.03-3.16-1.93-3.16-1.93 0-2.22 1.5-2.22 3.06V21H9.4z"/></svg></a>
-          </div>
-        </div>
-        <nav class="foot__col" aria-label="Explore">
-          <h4>Explore</h4>
-          <a href="index.html">Home</a>
-          <a href="services.html">Detailing</a>
-          <a href="memberships.html">Memberships</a>
-          <a href="our-work.html">Our Work</a>
-        </nav>
-        <nav class="foot__col" aria-label="Packages">
-          <h4>Packages</h4>
-          <a href="services.html#spruce-up">The Spruce Up</a>
-          <a href="services.html#premium">The Premium</a>
-          <a href="services.html#signature">The Signature</a>
-          <a href="services.html#addons">Add-ons</a>
-        </nav>
-        <div class="foot__col">
-          <h4>Contact</h4>
-          <a data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a>
-          <a data-email href="mailto:novatothemoon18@gmail.com" data-email-text>novatothemoon18@gmail.com</a>
-          <p>Charlotte, NC</p>
-          <p>Mobile · By appointment</p>
-        </div>
+          </div></div>
+        <nav aria-label="Explore"><h4>Explore</h4><a href="index.html">Home</a><a href="services.html">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a></nav>
+        <nav aria-label="Packages"><h4>Packages</h4><a href="services.html#spruce-up">The Spruce Up</a><a href="services.html#premium">The Premium</a><a href="services.html#signature">The Signature</a><a href="services.html#addons">Add-ons</a></nav>
+        <div class="foot__c"><h4>Contact</h4><a data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a><a data-email href="mailto:novatothemoon18@gmail.com" data-email-text>novatothemoon18@gmail.com</a><p>Charlotte, NC. By appointment.</p></div>
       </div>
-      <div class="foot__bottom">
-        <p>© <span id="year">2026</span> NOVA Car Detailing · Nova Car Detailing LLC</p>
-        <p>Mobile auto detailing · Charlotte &amp; Mecklenburg County, NC</p>
-      </div>
+      <svg class="foot__word" viewBox="53 46 352 83" aria-hidden="true"><path fill-rule="evenodd" d="M57.16 46.739L78.42 46.739C79.614 46.739 80.729 47.334 81.394 48.326L106.342 85.57C108.31 88.509 112.895 87.116 112.895 83.578L112.895 50.318C112.895 48.341 114.497 46.739 116.474 46.739L132.576 46.739C134.553 46.739 136.156 48.341 136.156 50.318L136.156 124.571C136.156 126.548 134.553 128.15 132.576 128.15L111.327 128.15C110.127 128.15 109.007 127.549 108.344 126.55L83.403 88.96C81.443 86.006 76.841 87.393 76.841 90.939L76.841 124.571C76.841 126.548 75.239 128.15 73.262 128.15L57.16 128.15C55.183 128.15 53.581 126.548 53.581 124.571L53.581 50.318C53.581 48.341 55.183 46.739 57.16 46.739Z"/><path fill-rule="evenodd" d="M261.227 48.912L281.649 94.264C282.956 97.165 287.077 97.162 288.378 94.258L308.7 48.918C309.294 47.592 310.612 46.739 312.065 46.739L329.465 46.739C332.136 46.739 333.921 49.489 332.834 51.928L299.835 125.964C299.242 127.294 297.922 128.15 296.466 128.15L273.458 128.15C272.002 128.15 270.682 127.294 270.089 125.964L237.091 51.928C236.003 49.489 237.789 46.739 240.459 46.739L257.864 46.739C259.315 46.739 260.631 47.589 261.227 48.912Z"/><path fill-rule="evenodd" d="M344.235 46.739L367.298 46.739C368.737 46.739 370.042 47.586 370.628 48.9L403.664 123.02C404.739 125.431 402.974 128.15 400.334 128.15L382.84 128.15C381.404 128.15 380.102 127.308 379.514 125.998L376.33 118.906C375.741 117.596 374.439 116.753 373.003 116.753L338.529 116.753C337.093 116.753 335.791 117.596 335.203 118.906L332.018 125.998C331.43 127.308 330.128 128.15 328.692 128.15L311.199 128.15C308.559 128.15 306.794 125.431 307.868 123.02L340.904 48.9C341.49 47.586 342.795 46.739 344.235 46.739ZM363.653 90.687L359.135 80.56C357.853 77.686 353.777 77.677 352.482 80.545L347.912 90.672C346.823 93.086 348.588 95.818 351.235 95.818L360.324 95.818C362.964 95.818 364.729 93.098 363.653 90.687Z"/><path fill-rule="evenodd" d="M177.441 46.739L206.284 46.739C255.131 46.739 255.131 128.15 206.284 128.15L177.441 128.15C128.594 128.15 128.594 46.739 177.441 46.739ZM204.656 107.216C224.311 107.216 224.892 67.673 204.656 67.673L179.069 67.673C158.833 67.673 159.531 107.216 179.069 107.216Z"/><path fill-rule="evenodd" d="M207.232 87.445L207.232 87.445L207.232 87.445C199.853 89.661 194.079 95.435 191.863 102.814L191.863 102.814L191.863 102.814C189.646 95.435 183.872 89.661 176.493 87.445L176.493 87.445L176.493 87.445C183.872 85.228 189.646 79.454 191.863 72.075L191.863 72.075L191.863 72.075C194.079 79.454 199.853 85.228 207.232 87.445Z"/></svg>
+      <div class="foot__end"><p>© <span id="year">2026</span> Nova Car Detailing LLC</p><p>Mobile auto detailing in Charlotte &amp; Mecklenburg County, NC</p></div>
     </div>
   </footer>
 
   <nav class="dock" aria-label="Quick contact">
-    <a class="is-call" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a>
-    <a class="is-text" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
+    <a data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a><a data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
   </nav>
+  <a class="totop" href="#" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
   <script src="config.js"></script>
   <script src="app.js"></script>

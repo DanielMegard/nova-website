@@ -1,7 +1,6 @@
 /* ==========================================================================
    NOVA Car Detailing: fresh.css
-   BRANCH: fresh-remix. Light home page in the badge colors: teal, red, white (index.html only).
-   The other pages still use styles.css.
+   BRANCH: fresh-remix. Light home page in the badge colors: teal, red, white. Used by all four pages.
    ========================================================================== */
 :root {
   --ground: #F6F9FA; --tint: #E3EEF2; --paper: #FFFFFF;
@@ -278,3 +277,138 @@ main { position: relative; z-index: 1; background: var(--ground); border-radius:
 }
 @media (max-width: 520px) { .reach a[data-email] { grid-template-columns: 1fr; } }
 @media (max-width: 350px) { .badge h2 { font-size: 1.5rem; } .reach a { padding-inline: 0.8rem; } .reach .mailtxt { font-size: 0.8rem; } }
+
+/* ==========================================================================
+   Inner pages: Detailing, Memberships, Our Work
+   ========================================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sec--alt { background: var(--tint); }
+.sec--alt + .book { padding-top: var(--space); }
+.note { margin-top: 1.5rem; max-width: 75ch; color: var(--soft); }
+
+/* ---------- Page header ---------- */
+.phead { container-type: inline-size; display: grid; background: var(--teal); color: #fff; }
+.phead__txt { padding: 130px var(--gut) clamp(2.5rem, 5vw, 4.5rem); }
+.phead h1 { margin: 1.4rem 0 1.3rem; font-size: clamp(2.2rem, 5.2vw, 4.7rem); }
+.phead .lede { max-width: 46ch; }
+.phead__img { position: relative; height: 62vw; }
+.phead__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.facts { margin-top: 1.8rem; border-top: 1px solid rgba(255,255,255,0.4); }
+.facts li { display: flex; align-items: center; gap: 0.8rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.4); font-weight: 500; }
+@media (min-width: 900px) {
+  .phead { grid-template-columns: 1.25fr 1fr; min-height: min(76svh, 720px); }
+  .phead__txt { align-self: end; padding-left: max(var(--gut), calc((100cqw - 1360px) / 2 + var(--gut))); padding-right: clamp(2rem, 5vw, 5rem); }
+  .phead__img { height: auto; }
+}
+.subnav { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.subnav__inner { display: flex; gap: 0 1.8rem; overflow-x: auto; scrollbar-width: none; }
+.subnav a { flex: none; padding: 1rem 0; font-weight: 700; border-bottom: 3px solid transparent; }
+.subnav a:hover, .subnav a[aria-current] { border-color: var(--red); }
+.subnav a:focus-visible { outline-offset: -3px; box-shadow: none; }
+
+/* ---------- Package and membership cards ---------- */
+.tiers { display: grid; gap: 2.2rem 1.5rem; }
+.tier { position: relative; display: flex; flex-direction: column; padding: clamp(1.5rem, 2.4vw, 2.2rem); background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; }
+.tier--best { background: var(--teal); color: #fff; border-color: var(--teal); }
+.tier__flag { position: absolute; top: -0.95rem; left: clamp(1.5rem, 2.4vw, 2.2rem); padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--teal-deep); color: #fff; font: 700 0.9rem/1 var(--body); }
+.tier__flag--blue { background: var(--red); }
+.tier__name { font: 700 clamp(1.45rem, 2.1vw, 1.8rem)/1.1 var(--display); letter-spacing: -0.03em; }
+.tier__tag { margin-top: 0.7rem; color: var(--soft); }
+.tier__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.5rem; margin: 1.4rem 0; padding: 1.2rem 0; border-block: 2px solid var(--ink); font-weight: 700; }
+.tier__price .amt { font: 700 clamp(2.4rem, 3.6vw, 3.1rem)/1 var(--display); letter-spacing: -0.04em; }
+.tier__price .why { display: block; margin: 0; flex-basis: 100%; font-weight: 400; font-size: 1rem; color: var(--soft); }
+.tier__list li, .tier__vip li, .spec li { display: grid; grid-template-columns: 1.2rem 1fr; gap: 0.7rem; align-items: start; padding: 0.35rem 0; }
+.tier .ico, .spec .ico { margin-top: 0.3em; color: var(--teal); }
+.tier .go .ico { margin: 0; color: inherit; }
+.tier .inherit, .tier__adds { font-weight: 700; }
+.tier__adds { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.tier__vip { margin-top: 1.2rem; padding: 1.2rem; background: var(--tint); border-radius: 12px; }
+.tier__vip h3 { margin-bottom: 0.4rem; font-size: 1.1rem; }
+.tier__cta { margin-top: auto; padding-top: 1.8rem; }
+.tier__cta .go { display: flex; }
+.tier--best .tier__tag, .tier--best .why { color: rgba(255,255,255,0.88) !important; }
+.tier--best .tier__price, .tier--best .tier__adds { border-color: rgba(255,255,255,0.5); }
+.tier--best .ico { color: #fff; }
+@media (min-width: 960px) { .tiers { grid-template-columns: repeat(3, 1fr); } #plans .tier__name { min-height: 2.2em; } #plans .tier__tag { min-height: 3.2em; } }
+.notice { display: flex; gap: 0.8rem; margin-bottom: 3rem; padding: 1.1rem 1.3rem; background: var(--tint); border-radius: 12px; }
+.notice .ico { width: 1.5rem; height: 1.5rem; color: var(--teal); }
+.notice a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Comparison table ---------- */
+.matrix { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.matrix th, .matrix td { padding: 1.05rem 0.5rem; border-bottom: 1px solid var(--rule); text-align: center; vertical-align: middle; }
+.matrix th:first-child { width: 40%; padding-left: 0; text-align: left; font-weight: 500; }
+.matrix thead th { border-bottom: 2px solid var(--ink); font: 700 clamp(1.05rem, 1.7vw, 1.4rem)/1.2 var(--display); letter-spacing: -0.02em; vertical-align: bottom; }
+.matrix thead th:first-child { font: 700 1rem/1.3 var(--body); letter-spacing: 0; }
+.matrix .p { display: block; margin-top: 0.3rem; font: 500 1rem/1.3 var(--body); letter-spacing: 0; color: var(--soft); }
+.matrix .yes .ico { width: 1.7rem; height: 1.7rem; margin-inline: auto; padding: 0.3rem; border-radius: 50%; background: var(--teal); color: #fff; }
+.matrix .no { color: var(--soft); }
+@media (max-width: 700px) {
+  .matrix__the { display: none; }
+  .matrix th, .matrix td { padding-inline: 0.2rem; }
+  .matrix th:first-child { width: 34%; font-size: 0.95rem; line-height: 1.35; }
+  .matrix thead th { font: 700 clamp(0.78rem, 3.5vw, 1rem)/1.2 var(--body); letter-spacing: -0.01em; }
+  .matrix .p { font-size: clamp(0.7rem, 3.2vw, 0.85rem); letter-spacing: -0.01em; }
+}
+
+/* ---------- Ruled price lists ---------- */
+.rows { border-top: 2px solid var(--ink); }
+.rows__item { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+.rows .n { font-weight: 700; font-size: 1.125rem; line-height: 1.4; }
+.rows .d { margin-top: 0.3rem; max-width: 60ch; color: var(--soft); }
+.rows .p { flex: none; font: 700 1.25rem/1.3 var(--display); letter-spacing: -0.02em; white-space: nowrap; }
+.rows .p.ask { font: 700 1rem/1.4 var(--body); letter-spacing: 0; }
+@media (max-width: 520px) { #addons .rows__item { flex-direction: column; } .rows .p { font-size: 1.05rem; } }
+@media (min-width: 900px) { #condition .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4rem; } }
+.grid-2 { display: grid; gap: 2.5rem; }
+.grid-2 .big { margin-bottom: 1.2rem; font-size: clamp(2rem, 4vw, 3.5rem); }
+.grid-2 .label { margin-bottom: 1.4rem; }
+.grid-2 .go { margin-top: 1.8rem; }
+@media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1.15fr; gap: 5rem; } #policies .grid-2 { align-items: center; } }
+.policy { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.policy > div { padding-top: 1.2rem; border-top: 2px solid var(--ink); }
+.policy .amt { font: 700 clamp(2.6rem, 6vw, 4.6rem)/1 var(--display); letter-spacing: -0.04em; }
+.policy .lbl { margin-top: 0.7rem; color: var(--soft); font-weight: 500; }
+.elig { border-top: 2px solid var(--ink); }
+.elig li { padding: 1.2rem 0; border-bottom: 1px solid var(--rule); color: var(--soft); }
+.elig strong { display: block; margin-bottom: 0.2rem; font-size: 1.125rem; color: var(--ink); }
+.voice { margin-top: 1.4rem; }
+.voice p { max-width: 38ch; margin: 1rem 0 1.4rem; font: 600 clamp(1.3rem, 2.5vw, 2.1rem)/1.3 var(--display); letter-spacing: -0.025em; }
+.voice cite, .quote cite { font-style: normal; font-weight: 700; }
+.badge__fine { margin-top: 1.8rem; color: rgba(255,255,255,0.88); }
+
+/* ---------- Our Work ---------- */
+.results .big { margin: 1.3rem 0 1.1rem; font-size: clamp(1.9rem, 3.4vw, 3rem); }
+.spec { margin: 1.5rem 0; }
+.ba2s { display: grid; gap: 3.5rem 2.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); }
+.ba2__head { margin-bottom: 1.4rem; }
+.ba2__head .label { margin-bottom: 0.7rem; }
+.ba2__head p + p { max-width: 48ch; color: var(--soft); }
+.bapair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-radius: 16px; overflow: hidden; }
+.bapair__item { position: relative; }
+.bapair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.bapair .tag { position: absolute; z-index: 1; top: 0.8rem; left: 0.8rem; padding: 0.45rem 0.7rem; background: #fff; color: var(--ink); border-radius: 4px; font: 700 0.9rem/1 var(--body); }
+.bapair .tag--after { background: var(--teal); color: #fff; }
+.transset { display: grid; gap: 2.5rem 1.5rem; }
+.trans__cap { margin-top: 1rem; color: var(--soft); } .trans__cap strong { color: var(--ink); }
+.duo { display: grid; gap: 1.5rem; }
+.shot img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.shot figcaption { margin-top: 0.8rem; color: var(--soft); line-height: 1.45; }
+.shot .ey { display: block; font-weight: 700; color: var(--ink); }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 1rem; }
+.quotes { display: grid; gap: 1rem; }
+.quote { display: flex; flex-direction: column; gap: 0.8rem; padding: 1.6rem; background: var(--paper); border-radius: 12px; }
+.quote cite { margin-top: auto; padding-top: 0.6rem; }
+.quotes__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; margin-top: 1.5rem; }
+.quotes__foot .note { margin: 0; }
+@media (min-width: 700px) { .duo { grid-template-columns: 1fr 1fr; } .quotes { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) {
+  .ba2s { grid-template-columns: 1fr 1fr; }
+  .transset { grid-template-columns: repeat(3, 1fr); }
+  .gallery { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.5rem; padding-bottom: 4.5rem; }
+  .gallery .shot:nth-child(3n+2) { position: relative; top: 4.5rem; }
+  .quotes { grid-template-columns: repeat(3, 1fr); }
+}
+.tier__name, .tier__price .amt, .matrix thead th, .rows .p, .policy .amt, .voice p { font-stretch: 125%; }
+@media (max-width: 700px) { .matrix thead th { font-stretch: 100%; } }
+@media (max-width: 350px) { .big { font-size: 1.85rem; } .phead h1 { font-size: 1.95rem; } }
