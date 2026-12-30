@@ -369,7 +369,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .tier__name { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem,2.4vw,1.7rem); letter-spacing: -0.01em; }
 .tier__desc { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
 .tier__price { text-align: right; }
-.tier__price .from { display: block; font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.tier__price .from { display: block; font-size: 1rem; font-weight: 500; color: var(--text); }
 .tier__price .amt { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem,2.4vw,1.7rem); }
 .tier__go { color: var(--muted); display: flex; align-items: center; transition: color 0.2s var(--ease), transform 0.2s var(--ease); }
 .tier:hover .tier__go { color: var(--teal-bri); transform: translateX(4px); }
@@ -536,8 +536,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   background: var(--gold); color: #241700; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; }
 .pkgcard__name { font-family: var(--display); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.01em; }
 .pkgcard__tag { color: var(--muted); font-size: 0.92rem; margin-top: 0.4rem; min-height: 2.6em; }
-.pkgcard__price { margin: 1.2rem 0; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 0.5rem; }
-.pkgcard__price .from { font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.pkgcard__price { margin: 1.2rem 0; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.5rem; }
+.pkgcard__price .from { font-size: 1rem; font-weight: 500; color: var(--text); }
 .pkgcard__price .amt { font-family: var(--display); font-weight: 600; font-size: 2.3rem; letter-spacing: -0.02em; }
 .pkgcard__adds { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-bri); margin-bottom: 0.75rem; }
 .pkgcard__list { display: grid; gap: 0.62rem; margin-bottom: 1.5rem; }
@@ -596,9 +596,12 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   background: var(--gold); color: #241700; padding: 0.35rem 0.7rem; border-radius: 6px; font-weight: 700; }
 .mcard__name { font-family: var(--display); font-weight: 600; font-size: 1.4rem; letter-spacing: -0.01em; }
 .mcard__tag { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; min-height: 3.2em; }
-.mcard__price { margin: 1.1rem 0; display: flex; align-items: baseline; gap: 0.4rem; }
-.mcard__price .from { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.mcard__price { margin: 1.1rem 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.4rem; }
+.mcard__price .from { font-size: 1rem; font-weight: 500; color: var(--text); }
 .mcard__price .amt { font-family: var(--display); font-weight: 600; font-size: 2.1rem; letter-spacing: -0.02em; }
+.pkgcard__price .why, .mcard__price .why { flex-basis: 100%; }
+.pkgcard__price .why, .mcard__price .why, .tiers__why { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+.tiers__why { margin-top: 1rem; }
 .mcard__price .per { color: var(--muted); font-size: 0.95rem; }
 .mcard__list { display: grid; gap: 0.6rem; margin: 1.2rem 0 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .mcard__list li { display: flex; gap: 0.6rem; align-items: flex-start; color: var(--muted); font-size: 0.92rem; }
