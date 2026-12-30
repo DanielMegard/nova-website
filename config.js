@@ -18,7 +18,7 @@ window.NOVA_CONFIG = {
   phoneHref: "tel:+19808885780",
   smsHref: "sms:+19808885780",
   smsBody: "Hi NOVA — I'd like to book a detail. My vehicle is a ",
-  email: "novatothemoon18@gmail.com",
+  email: "daymond@nova-cardetailing.com",
 
   booking: {
     enabled: false,                 // ← flip to true when Urable is ready
