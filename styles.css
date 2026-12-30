@@ -51,7 +51,7 @@
   --dock-h: 64px;
 
   /* Type */
-  --display: "Clash Display", "Satoshi", system-ui, sans-serif;
+  --display: "Archivo", "Satoshi", system-ui, sans-serif;
   --body:    "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:    "Space Mono", ui-monospace, "SFMono-Regular", monospace;
 
@@ -78,6 +78,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-t
 
 body {
   font-family: var(--body);
+  font-stretch: 125%; /* gives Archivo its Expanded width */
   background: var(--ink-1);
   color: var(--text);
   line-height: 1.62;
@@ -214,8 +215,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .mast__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 1.5rem; }
 
 .brand { display: inline-flex; align-items: center; flex: none; }
-.brand__logo { display: block; width: auto; height: 50px; }
-.foot .brand__logo { height: 76px; }
+.brand__logo { display: block; width: auto; height: 52px; } /* the file has a small clear margin so its edge is never trimmed */
+.foot .brand__logo { height: 80px; }
 
 .mast__nav { display: flex; align-items: center; gap: 1.9rem; }
 .mast__nav a {
@@ -754,7 +755,7 @@ p, li, .lede { text-wrap: pretty; }
 @media (max-width: 520px) {
   .mast__actions .btn--accent { display: none; }   /* the bottom dock carries Call / Text on phones */
   .mast__inner { height: 64px; }
-  .mast .brand__logo { height: 44px; }
+  .mast .brand__logo { height: 46px; }
 }
 .mobnav a:not(.btn) { padding: 0.7rem 0; }
 
@@ -1149,3 +1150,8 @@ html:has(.subnav) { scroll-padding-top: calc(var(--mast-h) + 64px); }
 @media (max-width: 860px) { .totop { bottom: 5.25rem; } } /* clear the Call/Text dock */
 @media (prefers-reduced-motion: reduce) { .totop { transition: none; transform: none; } }
 /* note: with transition none, visibility toggles instantly */
+
+/* ---------- Archivo Expanded fitting ---------- */
+.h1, .h2, .h3, .hero__title, .cta__title { font-weight: 700; letter-spacing: -0.03em; }
+/* Normal width where the expanded letters would run out of their box */
+.reach__val--sm, .matrix thead th { font-stretch: 100%; }
