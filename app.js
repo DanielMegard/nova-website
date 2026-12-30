@@ -196,8 +196,11 @@
     var run = function () {
       if (stopped || !inView) { film.pause(); return; }
       var p = film.play();
+      // Some browsers refuse at first, such as in a background tab or to save power, so this tries again below.
       if (p) p.catch(function () {});
     };
+    var again = function () { if (film.src && film.paused && !document.hidden) run(); };
+    ["visibilitychange", "pointerdown", "keydown", "scroll"].forEach(function (n) { document.addEventListener(n, again, { passive: true }); });
     var getFilm = function () {
       fetch("assets/video/hero-" + (window.innerWidth <= 800 ? "720" : "1080") + ".mp4").then(function (r) {
         if (!r.ok) throw new Error("No video");
