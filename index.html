@@ -28,7 +28,8 @@
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="fresh.css" />
+  <script>document.documentElement.classList.add("js")</script>
 
   <!-- Local business structured data -->
   <script type="application/ld+json">
@@ -70,8 +71,6 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- ===== SVG icon sprite ===== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1C13 8.5 15.5 11 23 12 15.5 13 13 15.5 12 23 11 15.5 8.5 13 1 12 8.5 11 11 8.5 12 1Z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M9.3 16.5 5 12.2 3.6 13.6 9.3 19.3 20.4 8.2 19 6.8z"/></symbol>
@@ -83,134 +82,86 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 11h12.2l-5.6-5.6L12 4l8 8-8 8-1.4-1.4 5.6-5.6H4z"/></symbol>
   </svg>
 
-  <!-- ===== Masthead ===== -->
   <header class="mast" id="mast" data-open="false">
-    <div class="wrap wrap--wide mast__inner">
-      <a href="index.html" class="brand" aria-label="NOVA Car Detailing — home">
-        <img class="brand__logo" src="assets/nova-logo.svg?v=2" width="460" height="183" alt="" />
-      </a>
-
-      <nav class="mast__nav" aria-label="Primary">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="services.html">Detailing</a>
-        <a href="memberships.html">Memberships</a>
-        <a href="our-work.html">Our Work</a>
-      </nav>
-
+    <div class="mast__inner">
+      <a href="index.html" class="brand" aria-label="NOVA Car Detailing, home"><img class="brand__logo" src="assets/nova-logo.svg?v=2" width="460" height="183" alt="" /></a>
+      <nav class="mast__nav" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="services.html">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a></nav>
       <div class="mast__actions">
-        <a class="mast__phone" data-tel href="tel:+19808885780" aria-label="Call NOVA at (980) 888-5780">
-          <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
-          <span data-phone-text>(980) 888-5780</span>
-        </a>
-        <a class="btn btn--accent" data-book data-book-keeplabel href="#book">Get a free quote</a>
-        <button class="mast__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobnav">
-          <span></span><span></span><span></span>
-        </button>
+        <a class="mast__phone" data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a>
+        <a class="go" data-book data-book-keeplabel href="#book">Get a free quote <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+        <button class="mast__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobnav"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
-
-  <!-- ===== Mobile nav ===== -->
   <nav class="mobnav" id="mobnav" aria-label="Mobile">
-    <a href="index.html"><span>01</span>Home</a>
-    <a href="services.html"><span>02</span>Detailing</a>
-    <a href="memberships.html"><span>03</span>Memberships</a>
-    <a href="our-work.html"><span>04</span>Our Work</a>
-    <div class="mobnav__foot">
-      <a class="btn btn--accent btn--lg" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call <span data-phone-text>(980) 888-5780</span></a>
-      <a class="btn btn--line btn--lg" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
-    </div>
+    <a href="index.html" aria-current="page">Home</a><a href="services.html">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a>
+    <div class="mobnav__foot"><a class="go go--ink" data-book data-book-keeplabel href="#book">Get a free quote <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
   </nav>
 
   <main id="main">
-    <!-- ===== Hero ===== -->
+    <!-- Hero -->
     <section class="hero">
-      <div class="hero__media">
-        <picture>
-          <source type="image/webp" srcset="assets/img/polish-800.webp 800w, assets/img/polish-1280.webp 1280w, assets/img/polish-1920.webp 1920w" sizes="100vw" />
-          <source type="image/jpeg" srcset="assets/img/polish-800.jpg 800w, assets/img/polish-1280.jpg 1280w, assets/img/polish-1920.jpg 1920w" sizes="100vw" />
-          <img src="assets/img/polish-1280.jpg" alt="A NOVA detailer machine-polishing the hood of a black car under studio lighting" width="1920" height="1280" fetchpriority="high" />
-        </picture>
-      </div>
-      <div class="hero__scrim"></div>
-      <div class="hero__spark" aria-hidden="true"></div>
-
-      <div class="wrap wrap--wide hero__inner">
-        <p class="kick">Charlotte mobile detailing · Trusted since 2018</p>
-        <h1 class="hero__title">A showroom shine, delivered to your driveway.</h1>
-        <p class="hero__lede">Skip the detail shop. We bring the pro-grade tools, premium products, and 5,500+ details of experience straight to your home or office — then hand your keys back to a car that looks and feels brand-new. Fully insured, Charlotte-trusted since 2018.</p>
-        <div class="hero__cta">
-          <a class="btn btn--accent btn--lg" data-book data-book-keeplabel href="#book">Get my free quote</a>
-          <a class="btn btn--line btn--lg" href="#results">See the transformation
-            <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <ul class="hero__proof" aria-label="Why Charlotte trusts NOVA">
-          <li><span class="hero__stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong>&nbsp;from 70+ reviews</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Fully insured</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Owner-operated since 2018</li>
-        </ul>
-
-        <div class="hero__stats">
-          <div class="stat">
-            <div class="stat__num" data-count="5500" data-prefix="~" data-suffix="">~5,500</div>
-            <div class="stat__label">Cars transformed</div>
-          </div>
-          <div class="stat">
-            <div class="stat__num" data-count="70" data-suffix="+">70+</div>
-            <div class="stat__label">Five-star reviews</div>
-          </div>
-          <div class="stat">
-            <div class="stat__num" data-count="400" data-prefix="~" data-suffix="">~400</div>
-            <div class="stat__label">Nextdoor favorites</div>
-          </div>
-          <div class="stat">
-            <div class="stat__num">2018</div>
-            <div class="stat__label">Serving Charlotte since</div>
-          </div>
-        </div>
-      </div>
-
-      <a href="#how" class="hero__scroll" aria-label="Scroll down">SCROLL<span class="hero__scroll-line" aria-hidden="true"></span></a>
-    </section>
-
-    <!-- ===== How booking works ===== -->
-    <section class="section section--tight steps-sec" id="how">
+      <picture>
+        <source type="image/webp" srcset="assets/img/polish-800.webp 800w, assets/img/polish-1280.webp 1280w, assets/img/polish-1920.webp 1920w" sizes="100vw" />
+        <img class="hero__img" src="assets/img/polish-1280.jpg" srcset="assets/img/polish-800.jpg 800w, assets/img/polish-1280.jpg 1280w, assets/img/polish-1920.jpg 1920w" sizes="100vw" alt="A NOVA detailer machine-polishing the hood of a black car under studio lighting" width="1920" height="1280" fetchpriority="high" />
+      </picture>
       <div class="wrap">
-        <div class="steps-head" data-reveal>
-          <div>
-            <p class="kick">How booking works</p>
-            <h2 class="h2">Three easy steps to a showroom finish.</h2>
-          </div>
-          <div class="steps-head__cta">
-            <a class="btn btn--accent" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call <span data-phone-text>(980) 888-5780</span></a>
-            <a class="btn btn--line" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
-          </div>
+        <h1><span>A showroom shine, delivered to your driveway.</span></h1>
+        <p class="hero__sub"><span>Skip the detail shop. We bring the pro-grade tools and premium products to your home or office.</span></p>
+        <div class="acts">
+          <a class="go" data-book data-book-keeplabel href="#book">Get my free quote <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+          <a class="txt" href="#results">See the transformation</a>
         </div>
-        <ol class="steps">
-          <li class="step" data-reveal>
-            <span class="step__n" aria-hidden="true">1</span>
-            <h3>Call or text us</h3>
-            <p>Tell us your vehicle and where it's parked. Not sure which package? We'll recommend one.</p>
-          </li>
-          <li class="step" data-reveal data-reveal-d="1">
-            <span class="step__n" aria-hidden="true">2</span>
-            <h3>Get your free quote</h3>
-            <p>We'll send an exact, no-surprises price and lock in a time that fits your schedule.</p>
-          </li>
-          <li class="step" data-reveal data-reveal-d="2">
-            <span class="step__n" aria-hidden="true">3</span>
-            <h3>We come to you</h3>
-            <p>Home or office. Just point us to water and a power outlet; we bring everything else.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
-    <!-- ===== Results / before-after ===== -->
-    <section class="section section--alt" id="results">
+    <div class="tick" id="tick">
+      <div class="tick__view"><div class="tick__row"><ul><li>5,500+ cars detailed<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>5.0 from 70+ reviews<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Fully insured<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>We come to your home or office<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Owner-operated since 2018<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Every quote is free<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li></ul><ul aria-hidden="true"><li>5,500+ cars detailed<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>5.0 from 70+ reviews<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Fully insured<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>We come to your home or office<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Owner-operated since 2018<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Every quote is free<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li></ul><ul aria-hidden="true"><li>5,500+ cars detailed<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>5.0 from 70+ reviews<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Fully insured<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>We come to your home or office<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Owner-operated since 2018<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Every quote is free<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li></ul><ul aria-hidden="true"><li>5,500+ cars detailed<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>5.0 from 70+ reviews<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Fully insured<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>We come to your home or office<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Owner-operated since 2018<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li><li>Every quote is free<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></li></ul></div></div>
+      <button class="tick__btn" id="tickBtn" aria-label="Pause moving text" aria-pressed="false">
+        <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+        <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>
+      </button>
+    </div>
+    <div class="scallop" aria-hidden="true"></div>
+
+    <!-- Packages -->
+    <section class="sec" id="packages">
       <div class="wrap">
-        <div class="results">
-          <div class="ba" id="ba" aria-label="Before and after comparison of a detailed white BMW X7">
+        <header class="head" data-reveal>
+          <h2 class="big">Three packages. One <span class="nb">head-turning</span> result.</h2>
+          <p class="lede">Each package builds on the one before it, so you only pay for the level of shine you're after.</p>
+        </header>
+        <div class="packs">
+        <a class="pack" href="services.html#spruce-up" data-reveal>
+          <div class="pack__img"><picture><source type="image/webp" srcset="assets/img/work/mercedes-gla-van-640.webp 640w, assets/img/work/mercedes-gla-van-1200.webp 1200w" sizes="(max-width:800px) 92vw, 33vw" /><img src="assets/img/work/mercedes-gla-van-640.jpg" srcset="assets/img/work/mercedes-gla-van-640.jpg 640w, assets/img/work/mercedes-gla-van-1200.jpg 1200w" sizes="(max-width:800px) 92vw, 33vw" alt="Red Mercedes GLA parked beside the NOVA van after a detail" width="640" height="853" loading="lazy" /></picture></div>
+          <h3>The Spruce Up</h3>
+          <p>A top-to-bottom interior &amp; exterior refresh.</p>
+          <div class="pack__row"><span class="pack__price">Starting at <strong>$250</strong></span><span class="sq"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="pack" href="services.html#premium" data-reveal>
+          <div class="pack__img"><picture><source type="image/webp" srcset="assets/img/work/subaru-brz-640.webp 640w, assets/img/work/subaru-brz-1200.webp 1200w" sizes="(max-width:800px) 92vw, 33vw" /><img src="assets/img/work/subaru-brz-640.jpg" srcset="assets/img/work/subaru-brz-640.jpg 640w, assets/img/work/subaru-brz-1200.jpg 1200w" sizes="(max-width:800px) 92vw, 33vw" alt="Glossy blue Subaru BRZ front fender and clean alloy wheel" width="640" height="853" loading="lazy" /></picture></div>
+          <h3>The Premium<span class="pack__best">Best seller</span></h3>
+          <p>Deeper clean, smoother paint, lasting wax protection.</p>
+          <div class="pack__row"><span class="pack__price">Starting at <strong>$400</strong></span><span class="sq"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        <a class="pack" href="services.html#signature" data-reveal>
+          <div class="pack__img"><picture><source type="image/webp" srcset="assets/img/work/infiniti-interior-640.webp 640w, assets/img/work/infiniti-interior-1200.webp 1200w" sizes="(max-width:800px) 92vw, 33vw" /><img src="assets/img/work/infiniti-interior-640.jpg" srcset="assets/img/work/infiniti-interior-640.jpg 640w, assets/img/work/infiniti-interior-1200.jpg 1200w" sizes="(max-width:800px) 92vw, 33vw" alt="Spotless red leather interior of an Infiniti SUV" width="640" height="853" loading="lazy" /></picture></div>
+          <h3>The Signature</h3>
+          <p>The works: engine bay, interior UV protection, the full treatment.</p>
+          <div class="pack__row"><span class="pack__price">Starting at <strong>$575</strong></span><span class="sq"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></div>
+        </a>
+        </div>
+        <div class="packs__foot">
+          <p>Final price depends on vehicle size and condition. <strong>Not sure which one fits?</strong> Text us your vehicle and we'll recommend one.</p>
+          <div class="acts"><a class="go go--ink" data-sms href="sms:+19808885780">Text for a recommendation <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a><a class="txt" href="services.html">Compare packages</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before / after -->
+    <section class="diff on-dark sec" id="results">
+      <div class="wrap diff__grid">
+        <div class="ba" id="ba" aria-label="Before and after comparison of a detailed white BMW X7">
             <div class="ba__layer ba__after">
               <picture>
                 <source type="image/webp" srcset="assets/img/ba-after-1100.webp" />
@@ -231,344 +182,179 @@
               <span class="ba__grip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
             </div>
           </div>
-
-          <div class="results__body" data-reveal>
-            <p class="kick">The difference</p>
-            <h2 class="h2">The difference speaks for itself.</h2>
-            <p class="lede">No filters. No staging. Just one real customer's car — drag the handle and watch years of grime vanish.</p>
-            <ul class="spec">
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Years of grime, road film and water spots — gone</li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Wheels, tires and trim restored to like-new</li>
-              <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> A deep, mirror-like gloss on every panel</li>
-            </ul>
-            <p style="margin-top:1.75rem"><a class="tlink" href="services.html">See what's included in each package <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Packages index ===== -->
-    <section class="section" id="packages">
-      <div class="wrap">
-        <header class="shead" data-reveal>
-          <p class="kick">2027 detailing packages</p>
-          <h2 class="h2">Three packages. One head-turning result.</h2>
-          <p class="lede">Each package builds on the one before it, so you only pay for the level of shine you're after. Prices start where shown — tell us your vehicle for an exact, no-surprises quote.</p>
-        </header>
-
-        <div class="tiers" data-reveal style="margin-top:clamp(2rem,4vw,3rem)">
-          <a class="tier" href="services.html#spruce-up">
-            <span class="tier__n">01</span>
-            <span class="tier__nameblock">
-              <span class="tier__name">The Spruce Up</span>
-              <span class="tier__desc">A top-to-bottom interior &amp; exterior refresh.</span>
-            </span>
-            <span class="tier__price"><span class="from">Starting at</span><span class="amt">$250</span></span>
-            <span class="tier__go"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="tier" href="services.html#premium">
-            <span class="tier__n">02</span>
-            <span class="tier__nameblock">
-              <span class="tier__name">The Premium<span class="tier__best">Best seller</span></span>
-              <span class="tier__desc">Deeper clean, smoother paint, lasting wax protection.</span>
-            </span>
-            <span class="tier__price"><span class="from">Starting at</span><span class="amt">$400</span></span>
-            <span class="tier__go"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="tier" href="services.html#signature">
-            <span class="tier__n">03</span>
-            <span class="tier__nameblock">
-              <span class="tier__name">The Signature</span>
-              <span class="tier__desc">The works — engine bay, interior UV protection, the full treatment.</span>
-            </span>
-            <span class="tier__price"><span class="from">Starting at</span><span class="amt">$575</span></span>
-            <span class="tier__go"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-          </a>
-        </div>
-        <p class="tiers__why" data-reveal>Final price depends on vehicle size and condition.</p>
-        <div class="helpbar" data-reveal>
-          <p class="helpbar__text"><strong>Not sure which one fits?</strong> Text us your vehicle and we'll recommend the right package.</p>
-          <div class="helpbar__actions">
-            <a class="btn btn--line" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text for a recommendation</a>
-            <a class="tlink" href="services.html">Compare all inclusions <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Reviews ===== -->
-    <section class="section section--alt" id="reviews">
-      <div class="wrap">
-        <header class="shead shead--center" data-reveal>
-          <p class="kick kick--plain">70+ five-star reviews</p>
-          <h2 class="h2">Charlotte can't stop raving.</h2>
-          <a class="rating" href="https://share.google/je8Pb3D8CrCiDU9YM" target="_blank" rel="noopener">
-            <span class="rating__num">5.0</span>
-            <span class="rating__stars" aria-hidden="true">★★★★★</span>
-            <span class="rating__src">70+ reviews on Google</span>
-          </a>
-        </header>
-
-        <div class="quotes" data-reveal style="margin-top:clamp(2rem,4vw,3rem)" tabindex="0" aria-label="Customer reviews — swipe for more">
-          <blockquote class="quote">
-            <div class="quote__stars" aria-label="Five stars">★★★★★</div>
-            <p>I don't write reviews and often I don't believe the reviews I read. What a fantastic experience working with Daymond — he brings old school values and work ethic.</p>
-            <cite>— N.C.</cite>
-          </blockquote>
-          <blockquote class="quote">
-            <div class="quote__stars" aria-label="Five stars">★★★★★</div>
-            <p>Daymond is the owner of the company and he takes pride in the work he does. He doesn't skip steps, he doesn't rush, he has a system and follows it to the letter.</p>
-            <cite>— T.S.</cite>
-          </blockquote>
-          <blockquote class="quote">
-            <div class="quote__stars" aria-label="Five stars">★★★★★</div>
-            <p>Daymond Turner was EVERYTHING!!! He's extremely professional and does excellent work!!! My car looks like I just drove it off the showroom floor!!</p>
-            <cite>— R.B.</cite>
-          </blockquote>
-          <blockquote class="quote">
-            <div class="quote__stars" aria-label="Five stars">★★★★★</div>
-            <p>I've trusted Daymond Turner to detail my Mini Cooper and other car for over 4-5 years, and he always does an excellent job. Always get compliments on detail from others.</p>
-            <cite>— J.F.</cite>
-          </blockquote>
-          <blockquote class="quote">
-            <div class="quote__stars" aria-label="Five stars">★★★★★</div>
-            <p>WOW! My truck looks better than when I bought it in 2015! Daymond &amp; his team were awesome, communicating pricing/service options, easy scheduling, &amp; keeping me up to date during the process.</p>
-            <cite>— L.T.</cite>
-          </blockquote>
-          <blockquote class="quote">
-            <div class="quote__stars" aria-label="Five stars">★★★★★</div>
-            <p>Daymond did an amazing job on washing, waxing, vacuuming, and restoring my son's car. It was a total mess and it looks like a new car now.</p>
-            <cite>— A.H.</cite>
-          </blockquote>
-        </div>
-
-        <div class="quotes__foot" data-reveal>
-          <span class="note">Verified customer reviews · ~400 Nextdoor neighborhood favorites</span>
-          <a class="tlink" href="https://share.google/je8Pb3D8CrCiDU9YM" target="_blank" rel="noopener">Read them on Google <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== The NOVA standard / owner ===== -->
-    <section class="section" id="standard">
-      <div class="wrap">
-        <div class="story">
-          <div class="story__body" data-reveal>
-            <p class="kick">The NOVA standard</p>
-            <h2 class="h2">A mobile detail done like it's the owner's own car.</h2>
-            <p class="lede">Daymond Turner started NOVA in 2018 with a simple standard: don't skip steps, don't rush, and treat every vehicle like it's going back on a showroom floor.</p>
-            <p>Thousands of cars later, nothing has changed. You book, we come to you — home or office — and every inch is detailed by hand with professional products. All we ask is access to water and power; we bring the skill, the care, and a finish you'll want to show off.</p>
-            <div class="story__sign">
-              <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>
-              <div>
-                <div class="story__sign-name">Daymond Turner</div>
-                <div class="story__sign-role">Owner &amp; Detailer · NOVA Car Detailing</div>
-              </div>
-            </div>
-          </div>
-
-          <figure class="figure" data-reveal data-reveal-d="1">
-            <picture>
-              <source type="image/webp" srcset="assets/img/owner-640.webp 640w, assets/img/owner-1000.webp 1000w" sizes="(max-width:960px) 92vw, 46vw" />
-              <source type="image/jpeg" srcset="assets/img/owner-640.jpg 640w, assets/img/owner-1000.jpg 1000w" sizes="(max-width:960px) 92vw, 46vw" />
-              <img src="assets/img/owner-1000.jpg" alt="Daymond Turner, owner of NOVA Car Detailing, hand-washing a black BMW at a customer's home" width="1000" height="1250" loading="lazy" />
-            </picture>
-            <figcaption class="figure__badge">
-              <span class="mono">On location</span>
-              <strong>We come to you</strong>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="vrow">
-          <div class="vrow__item" data-reveal>
-            <div class="vrow__n"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>01</div>
-            <h3>You don't lift a finger</h3>
-            <p>Work, relax, or run errands while we transform your car right in your driveway. Just point us to water and a power outlet — we bring everything else.</p>
-          </div>
-          <div class="vrow__item" data-reveal data-reveal-d="1">
-            <div class="vrow__n"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>02</div>
-            <h3>Obsessive attention</h3>
-            <p>No shortcuts. No rushing. Every car gets the same meticulous, by-hand process we've perfected across 5,500+ details.</p>
-          </div>
-          <div class="vrow__item" data-reveal data-reveal-d="2">
-            <div class="vrow__n"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>03</div>
-            <h3>Trusted by your neighbors</h3>
-            <p>Fully insured, Charlotte-based, and backed by 70+ five-star reviews — your car is in careful, accountable hands.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Memberships teaser ===== -->
-    <section class="section section--tight">
-      <div class="wrap">
-        <div class="mteaser" data-reveal>
-          <div class="mteaser__copy">
-            <p class="kick">Monthly maintenance</p>
-            <h2 class="h2">Never drive a dirty car again.</h2>
-            <p class="lede">Lock in that just-detailed feeling with a monthly membership — your car stays showroom-fresh year-round, and you save on every visit.</p>
-          </div>
-          <ul class="mteaser__list">
-            <li><span><span class="name">Monthly Exterior Wash</span><span class="sub">Keep the shine, effortlessly</span></span><span class="price">from $75/mo</span></li>
-            <li><span><span class="name">Monthly Mini Package</span><span class="sub">Fresh inside and out, monthly</span></span><span class="price">from $135/mo</span></li>
-            <li><span><span class="name">VIP Club</span><span class="sub">The ultimate care plan</span></span><span class="price">from $175/mo</span></li>
+        <div data-reveal>
+          <p class="label">The difference</p>
+          <h2 class="big">The difference speaks for itself.</h2>
+          <p class="lede">No filters. No staging. Just one real customer's car. Drag the handle and watch years of grime vanish.</p>
+          <ul>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Years of grime, road film and water spots, gone</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Wheels, tires and trim restored to like-new</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> A deep, mirror-like gloss on every panel</li>
           </ul>
-          <p class="mteaser__cta"><a class="btn btn--line" href="memberships.html">Explore memberships <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          <a class="go" href="services.html">See what's included <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
         </div>
       </div>
     </section>
+    <div class="scallop" style="--c:var(--teal)" aria-hidden="true"></div>
 
-    <!-- ===== Service area ===== -->
-    <section class="section section--alt" id="area">
+    <!-- How booking works -->
+    <section class="sec" id="how">
       <div class="wrap">
-        <div class="area">
-          <div class="area__body" data-reveal>
-            <p class="kick">Service area</p>
-            <h2 class="h2">We roll across greater Charlotte.</h2>
-            <p class="lede">We're a fully mobile service based in Charlotte — wherever you park across the city and surrounding Mecklenburg County, we'll come to you.</p>
-            <p style="margin-top:1rem;color:var(--muted)">Not sure if you're in range? Just ask — call or text and we'll let you know.</p>
-            <div class="hero__cta" style="margin-top:1.75rem">
-              <a class="btn btn--accent" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a>
-              <a class="btn btn--line" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
-            </div>
-          </div>
-          <div class="area__map" data-reveal data-reveal-d="1" role="img" aria-label="Map of NOVA's service area — Charlotte and the greater Mecklenburg County region">
-            <img class="area__map-img" src="assets/charlotte-map.svg" alt="" aria-hidden="true" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="section" id="faq">
-      <div class="wrap">
-        <header class="shead" data-reveal>
-          <p class="kick">Good to know</p>
-          <h2 class="h2">Questions, answered.</h2>
+        <header class="head" data-reveal>
+          <h2 class="big">Three easy steps to a showroom finish.</h2>
+          <div class="acts"><a class="go go--ink" data-tel href="tel:+19808885780">Call <span data-phone-text>(980) 888-5780</span> <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
         </header>
+        <ol class="steps" data-reveal>
+          <li><b>1</b><h3>Call or text us</h3><p>Tell us your vehicle and where it's parked. Not sure which package? We'll recommend one.</p></li>
+          <li><b>2</b><h3>Get your free quote</h3><p>We'll send an exact, no-surprises price and lock in a time that fits your schedule.</p></li>
+          <li><b>3</b><h3>We come to you</h3><p>Home or office. Just point us to water and a power outlet; we bring everything else.</p></li>
+        </ol>
+        <dl class="nums" data-reveal>
+          <div><dt>Cars transformed</dt><dd>~5,500</dd></div>
+          <div><dt>Five-star reviews</dt><dd>70+</dd></div>
+          <div><dt>Nextdoor favorites</dt><dd>~400</dd></div>
+          <div><dt>Serving Charlotte since</dt><dd>2018</dd></div>
+        </dl>
+      </div>
+    </section>
 
-        <div class="faq" data-reveal style="margin-top:clamp(2rem,4vw,2.5rem)">
-          <details class="qa">
-            <summary>How do I book an appointment?<span class="qa__ic" aria-hidden="true"></span></summary>
-            <div class="qa__body">Call or text us at <a data-tel href="tel:+19808885780"><span data-phone-text>(980) 888-5780</span></a> and we'll find a time that works. Online booking is launching soon.</div>
-          </details>
-          <details class="qa">
-            <summary>How much does a detail cost?<span class="qa__ic" aria-hidden="true"></span></summary>
-            <div class="qa__body">Our packages start at $250 (The Spruce Up), $400 (The Premium) and $575 (The Signature). Those are starting prices — your exact quote depends on your vehicle's size and condition, and every quote is free. <a href="services.html">See the full breakdown</a>.</div>
-          </details>
-          <details class="qa">
-            <summary>Can I keep my vehicle maintained with a membership?<span class="qa__ic" aria-hidden="true"></span></summary>
-            <div class="qa__body">Yes. We offer monthly maintenance memberships starting at $75/month. There are a few eligibility requirements — <a href="memberships.html">see the memberships page</a> for details.</div>
-          </details>
-          <details class="qa">
-            <summary>What areas do you serve?<span class="qa__ic" aria-hidden="true"></span></summary>
-            <div class="qa__body">Charlotte and the surrounding Mecklenburg County area. If you're just outside, reach out — we may still be able to help.</div>
-          </details>
-          <details class="qa">
-            <summary>Are you insured?<span class="qa__ic" aria-hidden="true"></span></summary>
-            <div class="qa__body">Yes — NOVA Car Detailing is fully insured, and we've been serving Charlotte since 2018.</div>
-          </details>
-          <details class="qa">
-            <summary>Do you bring your own water and power?<span class="qa__ic" aria-hidden="true"></span></summary>
-            <div class="qa__body">We're a mobile service, so we come to you — but we do need access to water and a power outlet at your location. Once we're set up, we handle everything else.</div>
-          </details>
+    <!-- Reviews -->
+    <section class="say sec" id="reviews">
+      <div class="wrap" data-reveal>
+        <p class="label">5.0 from 70+ reviews on Google</p>
+        <blockquote><p class="say__lead">&ldquo;My truck looks better than when I bought it in 2015!&rdquo;</p><cite>L.T.</cite></blockquote>
+      </div>
+      <div class="say__more" tabindex="0" role="group" aria-label="More customer reviews, scroll sideways"><blockquote><div><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>I don't write reviews and often I don't believe the reviews I read. What a fantastic experience working with Daymond — he brings old school values and work ethic.</p></div><cite>N.C.</cite></blockquote><blockquote><div><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>Daymond is the owner of the company and he takes pride in the work he does. He doesn't skip steps, he doesn't rush, he has a system and follows it to the letter.</p></div><cite>T.S.</cite></blockquote><blockquote><div><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>Daymond Turner was EVERYTHING!!! He's extremely professional and does excellent work!!! My car looks like I just drove it off the showroom floor!!</p></div><cite>R.B.</cite></blockquote><blockquote><div><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>I've trusted Daymond Turner to detail my Mini Cooper and other car for over 4-5 years, and he always does an excellent job. Always get compliments on detail from others.</p></div><cite>J.F.</cite></blockquote><blockquote><div><div class="stars" role="img" aria-label="Five stars">★★★★★</div><p>Daymond did an amazing job on washing, waxing, vacuuming, and restoring my son's car. It was a total mess and it looks like a new car now.</p></div><cite>A.H.</cite></blockquote></div>
+      <div class="wrap say__foot"><span>Verified customer reviews</span><a class="txt" href="https://share.google/je8Pb3D8CrCiDU9YM" target="_blank" rel="noopener">Read them on Google</a></div>
+    </section>
+
+    <!-- Work -->
+    <section class="sec" id="work">
+      <div class="wrap">
+        <header class="head" data-reveal>
+          <h2 class="big">Finished in Charlotte driveways.</h2>
+          <div class="acts"><a class="go go--ink" href="our-work.html">See our work <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
+        </header>
+        <div class="work">
+          <figure data-reveal><picture><source type="image/webp" srcset="assets/img/work/viper-640.webp 640w, assets/img/work/viper-1200.webp 1200w" sizes="(max-width:900px) 92vw, 50vw" /><img src="assets/img/work/viper-640.jpg" srcset="assets/img/work/viper-640.jpg 640w, assets/img/work/viper-1200.jpg 1200w" sizes="(max-width:900px) 92vw, 50vw" alt="White Dodge Viper with black racing stripes, freshly detailed" width="640" height="853" loading="lazy" /></picture><figcaption>Dodge Viper</figcaption></figure>
+          <figure data-reveal><picture><source type="image/webp" srcset="assets/img/work/porsche-cayenne-640.webp 640w, assets/img/work/porsche-cayenne-1200.webp 1200w" sizes="(max-width:900px) 46vw, 24vw" /><img src="assets/img/work/porsche-cayenne-640.jpg" srcset="assets/img/work/porsche-cayenne-640.jpg 640w, assets/img/work/porsche-cayenne-1200.jpg 1200w" sizes="(max-width:900px) 46vw, 24vw" alt="Black Porsche Cayenne after a full detail" width="640" height="853" loading="lazy" /></picture><figcaption>Porsche Cayenne</figcaption></figure>
+          <figure data-reveal><picture><source type="image/webp" srcset="assets/img/work/infiniti-qx80-640.webp 640w, assets/img/work/infiniti-qx80-1200.webp 1200w" sizes="(max-width:900px) 46vw, 24vw" /><img src="assets/img/work/infiniti-qx80-640.jpg" srcset="assets/img/work/infiniti-qx80-640.jpg 640w, assets/img/work/infiniti-qx80-1200.jpg 1200w" sizes="(max-width:900px) 46vw, 24vw" alt="Deep red Infiniti QX80 with a mirror-like finish" width="640" height="853" loading="lazy" /></picture><figcaption>Infiniti QX80</figcaption></figure>
+          <figure data-reveal><picture><source type="image/webp" srcset="assets/img/work/jeep-wrangler-640.webp 640w, assets/img/work/jeep-wrangler-1200.webp 1200w" sizes="(max-width:900px) 46vw, 24vw" /><img src="assets/img/work/jeep-wrangler-640.jpg" srcset="assets/img/work/jeep-wrangler-640.jpg 640w, assets/img/work/jeep-wrangler-1200.jpg 1200w" sizes="(max-width:900px) 46vw, 24vw" alt="Dark gray Jeep Wrangler, clean and glossy" width="640" height="853" loading="lazy" /></picture><figcaption>Jeep Wrangler</figcaption></figure>
+          <figure data-reveal><picture><source type="image/webp" srcset="assets/img/work/rangerover-sport-640.webp 640w, assets/img/work/rangerover-sport-1200.webp 1200w" sizes="(max-width:900px) 46vw, 24vw" /><img src="assets/img/work/rangerover-sport-640.jpg" srcset="assets/img/work/rangerover-sport-640.jpg 640w, assets/img/work/rangerover-sport-1200.jpg 1200w" sizes="(max-width:900px) 46vw, 24vw" alt="Black Range Rover Sport with reflective paint" width="640" height="853" loading="lazy" /></picture><figcaption>Range Rover Sport</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <!-- ===== Final CTA ===== -->
-    <section class="section cta" id="book">
-      <div class="cta__glow" aria-hidden="true"></div>
-      <div class="wrap cta__inner" data-reveal>
-        <p class="kick kick--plain" style="justify-content:center">Book your detail</p>
-        <h2 class="cta__title">Your best-looking car is <span class="accent">one call away.</span></h2>
-        <p class="lede" style="margin-inline:auto">Tell us your vehicle and where it's parked — we'll send a free quote and lock in a time that fits your schedule.</p>
-        <div class="reach">
-          <a class="reach__card reach__card--call" data-tel href="tel:+19808885780">
-            <span class="reach__ic"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
-            <span class="reach__label">Call</span>
-            <span class="reach__val" data-phone-text>(980) 888-5780</span>
-            <span class="reach__hint">Fastest way to a quote</span>
-          </a>
-          <a class="reach__card" data-sms href="sms:+19808885780">
-            <span class="reach__ic"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg></span>
-            <span class="reach__label">Text</span>
-            <span class="reach__val">Text us anytime</span>
-            <span class="reach__hint">Share your vehicle &amp; location</span>
-          </a>
-          <a class="reach__card" data-email href="mailto:novatothemoon18@gmail.com">
-            <span class="reach__ic"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
-            <span class="reach__label">Email</span>
-            <span class="reach__val reach__val--sm" data-email-text>novatothemoon18@gmail.com</span>
-            <span class="reach__hint">For longer questions</span>
-          </a>
+    <!-- Owner -->
+    <section class="sec" id="standard" style="padding-top:0">
+      <div class="wrap">
+        <div class="own">
+          <div class="own__img" data-reveal><picture><source type="image/webp" srcset="assets/img/owner-640.webp 640w, assets/img/owner-1000.webp 1000w" sizes="(max-width:900px) 92vw, 42vw" /><img src="assets/img/owner-1000.jpg" alt="Daymond Turner, owner of NOVA Car Detailing, hand-washing a black BMW at a customer's home" width="1000" height="1250" loading="lazy" /></picture></div>
+          <div data-reveal>
+            <p class="label">The NOVA standard</p>
+            <h2 class="big">A mobile detail done like it's the owner's own car.</h2>
+            <p>Daymond Turner started NOVA in 2018 with a simple standard: don't skip steps, don't rush, and treat every vehicle like it's going back on a showroom floor.</p>
+            <p>Thousands of cars later, nothing has changed. You book, we come to you, and every inch is detailed by hand with professional products.</p>
+            <p class="own__sign">Daymond Turner<small>Owner &amp; Detailer</small></p>
+          </div>
         </div>
-        <p class="cta__fine">Online booking launching soon · Serving Charlotte &amp; Mecklenburg County · Fully insured</p>
+        <ul class="why" data-reveal>
+          <li><h3>You don't lift a finger</h3><p>Work, relax, or run errands while we transform your car right in your driveway.</p></li>
+          <li><h3>Obsessive attention</h3><p>No shortcuts. No rushing. Every car gets the same meticulous, by-hand process.</p></li>
+          <li><h3>Trusted by your neighbors</h3><p>Fully insured, Charlotte-based, and backed by 70+ five-star reviews.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Memberships -->
+    <section id="memberships">
+      <div class="wrap">
+        <div class="club on-dark" data-reveal>
+          <div class="club__img"><picture><source type="image/webp" srcset="assets/img/work/volvo-xc90-640.webp 640w, assets/img/work/volvo-xc90-1200.webp 1200w" sizes="(max-width:900px) 92vw, 42vw" /><img src="assets/img/work/volvo-xc90-640.jpg" srcset="assets/img/work/volvo-xc90-640.jpg 640w, assets/img/work/volvo-xc90-1200.jpg 1200w" sizes="(max-width:900px) 92vw, 42vw" alt="Clean white Volvo XC90 in front of a brick garage" width="640" height="853" loading="lazy" /></picture></div>
+          <div class="club__txt">
+            <p class="label">Monthly maintenance</p>
+            <h2 class="big">Never drive a dirty car again.</h2>
+            <p class="lede">Your car stays showroom-fresh year-round, and you save on every visit.</p>
+            <ul>
+              <li><span>Monthly Exterior Wash</span><span>from $75/mo</span></li>
+              <li><span>Monthly Mini Package</span><span>from $135/mo</span></li>
+              <li><span>VIP Club</span><span>from $175/mo</span></li>
+            </ul>
+            <a class="go" href="memberships.html">Explore memberships <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service area -->
+    <section class="sec" id="area">
+      <div class="wrap area">
+        <div data-reveal>
+          <h2 class="big">We roll across greater Charlotte.</h2>
+          <p class="lede">Wherever you park across the city and surrounding Mecklenburg County, we'll come to you. Not sure if you're in range? Just ask.</p>
+          <div class="acts"><a class="go go--ink" data-sms href="sms:+19808885780">Text us your address <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
+        </div>
+        <div class="area__map" data-reveal role="img" aria-label="Map of NOVA's service area: Charlotte and the greater Mecklenburg County region"><img src="assets/charlotte-map.svg" alt="" /></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq" style="padding-top:0">
+      <div class="wrap">
+        <header class="head" data-reveal><h2 class="big">Questions, answered.</h2></header>
+        <div class="faq" data-reveal><details><summary>How do I book an appointment?</summary><div>Call or text us at <a data-tel href="tel:+19808885780"><span data-phone-text>(980) 888-5780</span></a> and we'll find a time that works. Online booking is launching soon.</div></details><details><summary>How much does a detail cost?</summary><div>Our packages start at $250 (The Spruce Up), $400 (The Premium) and $575 (The Signature). Those are starting prices — your exact quote depends on your vehicle's size and condition, and every quote is free. <a href="services.html">See the full breakdown</a>.</div></details><details><summary>Can I keep my vehicle maintained with a membership?</summary><div>Yes. We offer monthly maintenance memberships starting at $75/month. There are a few eligibility requirements — <a href="memberships.html">see the memberships page</a> for details.</div></details><details><summary>What areas do you serve?</summary><div>Charlotte and the surrounding Mecklenburg County area. If you're just outside, reach out — we may still be able to help.</div></details><details><summary>Are you insured?</summary><div>Yes — NOVA Car Detailing is fully insured, and we've been serving Charlotte since 2018.</div></details><details><summary>Do you bring your own water and power?</summary><div>We're a mobile service, so we come to you — but we do need access to water and a power outlet at your location. Once we're set up, we handle everything else.</div></details></div>
+      </div>
+    </section>
+
+    <!-- Book -->
+    <section class="book cta sec" id="book">
+      <div class="wrap">
+        <header class="head" data-reveal>
+          <h2 class="big">Your best-looking car is one call away.</h2>
+          <p class="lede">Tell us your vehicle and where it's parked. We'll send a free quote and lock in a time that fits your schedule.</p>
+        </header>
+        <div class="reach" data-reveal>
+          <a data-tel href="tel:+19808885780"><span data-phone-text>(980) 888-5780</span><small>Call: the fastest way to a quote</small><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></a>
+          <a data-sms href="sms:+19808885780"><span>Text us anytime</span><small>Share your vehicle &amp; location</small><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg></a>
+          <a data-email href="mailto:novatothemoon18@gmail.com"><span class="mailtxt" data-email-text>novatothemoon18@gmail.com</span><small>For longer questions</small><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
   <footer class="foot">
-    <div class="wrap wrap--wide">
+    <div class="wrap">
       <div class="foot__grid">
-        <div class="foot__brand">
-          <a href="index.html" class="brand" aria-label="NOVA Car Detailing — home">
-            <img class="brand__logo" src="assets/nova-logo.svg?v=2" width="460" height="183" alt="" />
-          </a>
-          <p>The shine your car deserves — brought to your driveway across Charlotte &amp; Mecklenburg County since 2018.</p>
-          <a class="foot__phone" data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a>
-          <div class="foot__social">
+        <div><p class="lede" style="color:#fff">The shine your car deserves, brought to your driveway across Charlotte &amp; Mecklenburg County since 2018.</p><div class="foot__social">
             <a href="https://www.instagram.com/novacardetailing/" target="_blank" rel="noopener" aria-label="NOVA on Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.44.36 1.06.42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.44.17-1.06.36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.17-.44-.36-1.06-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.44-.17 1.06-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.14 0-3.5 0-4.74.07-.9.04-1.38.2-1.7.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.12.32-.28.8-.32 1.7C3.42 9.1 3.4 9.46 3.4 12s0 2.9.07 4.14c.04.9.2 1.38.32 1.7.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.12.8.28 1.7.32 1.24.07 1.6.07 4.74.07s3.5 0 4.74-.07c.9-.04 1.38-.2 1.7-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.12-.32.28-.8.32-1.7.07-1.24.07-1.6.07-4.14s0-2.9-.07-4.14c-.04-.9-.2-1.38-.32-1.7-.17-.43-.37-.74-.69-1.06-.32-.32-.63-.52-1.06-.69-.32-.12-.8-.28-1.7-.32C15.5 4 15.14 4 12 4zm0 3.06A4.94 4.94 0 1 0 12 17a4.94 4.94 0 0 0 0-9.88zm0 8.14A3.2 3.2 0 1 1 12 8.8a3.2 3.2 0 0 1 0 6.4zm6.3-8.34a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg></a>
             <a href="https://www.facebook.com/novacardetails/" target="_blank" rel="noopener" aria-label="NOVA on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.54-1.5h1.64V3.6c-.28-.04-1.25-.12-2.38-.12-2.35 0-3.96 1.44-3.96 4.08v2.27H7.9V13h2.47v8z"/></svg></a>
             <a href="https://www.linkedin.com/in/daymond-turner-2a64a6168" target="_blank" rel="noopener" aria-label="Daymond Turner on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.3 8.4h3.3V21H3.3zM9.4 8.4h3.16v1.72h.05c.44-.83 1.52-1.7 3.12-1.7 3.34 0 3.96 2.2 3.96 5.06V21h-3.3v-5.8c0-1.38-.03-3.16-1.93-3.16-1.93 0-2.22 1.5-2.22 3.06V21H9.4z"/></svg></a>
-          </div>
-        </div>
-
-        <nav class="foot__col" aria-label="Explore">
-          <h4>Explore</h4>
-          <a href="index.html">Home</a>
-          <a href="services.html">Detailing</a>
-          <a href="memberships.html">Memberships</a>
-          <a href="our-work.html">Our Work</a>
-        </nav>
-
-        <nav class="foot__col" aria-label="Packages">
-          <h4>Packages</h4>
-          <a href="services.html#spruce-up">The Spruce Up</a>
-          <a href="services.html#premium">The Premium</a>
-          <a href="services.html#signature">The Signature</a>
-          <a href="services.html#addons">Add-ons</a>
-        </nav>
-
-        <div class="foot__col">
-          <h4>Contact</h4>
-          <a data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a>
-          <a data-email href="mailto:novatothemoon18@gmail.com" data-email-text>novatothemoon18@gmail.com</a>
-          <p>Charlotte, NC</p>
-          <p>Mobile · By appointment</p>
-        </div>
+          </div></div>
+        <nav aria-label="Explore"><h4>Explore</h4><a href="index.html">Home</a><a href="services.html">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a></nav>
+        <nav aria-label="Packages"><h4>Packages</h4><a href="services.html#spruce-up">The Spruce Up</a><a href="services.html#premium">The Premium</a><a href="services.html#signature">The Signature</a><a href="services.html#addons">Add-ons</a></nav>
+        <div class="foot__c"><h4>Contact</h4><a data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a><a data-email href="mailto:novatothemoon18@gmail.com" data-email-text>novatothemoon18@gmail.com</a><p>Charlotte, NC. By appointment.</p></div>
       </div>
-
-      <div class="foot__bottom">
-        <p>© <span id="year">2026</span> NOVA Car Detailing · Nova Car Detailing LLC</p>
-        <p>Mobile auto detailing · Charlotte &amp; Mecklenburg County, NC</p>
-      </div>
+      <svg class="foot__word" viewBox="53 46 352 83" aria-hidden="true"><path fill-rule="evenodd" d="M57.16 46.739L78.42 46.739C79.614 46.739 80.729 47.334 81.394 48.326L106.342 85.57C108.31 88.509 112.895 87.116 112.895 83.578L112.895 50.318C112.895 48.341 114.497 46.739 116.474 46.739L132.576 46.739C134.553 46.739 136.156 48.341 136.156 50.318L136.156 124.571C136.156 126.548 134.553 128.15 132.576 128.15L111.327 128.15C110.127 128.15 109.007 127.549 108.344 126.55L83.403 88.96C81.443 86.006 76.841 87.393 76.841 90.939L76.841 124.571C76.841 126.548 75.239 128.15 73.262 128.15L57.16 128.15C55.183 128.15 53.581 126.548 53.581 124.571L53.581 50.318C53.581 48.341 55.183 46.739 57.16 46.739Z"/><path fill-rule="evenodd" d="M261.227 48.912L281.649 94.264C282.956 97.165 287.077 97.162 288.378 94.258L308.7 48.918C309.294 47.592 310.612 46.739 312.065 46.739L329.465 46.739C332.136 46.739 333.921 49.489 332.834 51.928L299.835 125.964C299.242 127.294 297.922 128.15 296.466 128.15L273.458 128.15C272.002 128.15 270.682 127.294 270.089 125.964L237.091 51.928C236.003 49.489 237.789 46.739 240.459 46.739L257.864 46.739C259.315 46.739 260.631 47.589 261.227 48.912Z"/><path fill-rule="evenodd" d="M344.235 46.739L367.298 46.739C368.737 46.739 370.042 47.586 370.628 48.9L403.664 123.02C404.739 125.431 402.974 128.15 400.334 128.15L382.84 128.15C381.404 128.15 380.102 127.308 379.514 125.998L376.33 118.906C375.741 117.596 374.439 116.753 373.003 116.753L338.529 116.753C337.093 116.753 335.791 117.596 335.203 118.906L332.018 125.998C331.43 127.308 330.128 128.15 328.692 128.15L311.199 128.15C308.559 128.15 306.794 125.431 307.868 123.02L340.904 48.9C341.49 47.586 342.795 46.739 344.235 46.739ZM363.653 90.687L359.135 80.56C357.853 77.686 353.777 77.677 352.482 80.545L347.912 90.672C346.823 93.086 348.588 95.818 351.235 95.818L360.324 95.818C362.964 95.818 364.729 93.098 363.653 90.687Z"/><path fill-rule="evenodd" d="M177.441 46.739L206.284 46.739C255.131 46.739 255.131 128.15 206.284 128.15L177.441 128.15C128.594 128.15 128.594 46.739 177.441 46.739ZM204.656 107.216C224.311 107.216 224.892 67.673 204.656 67.673L179.069 67.673C158.833 67.673 159.531 107.216 179.069 107.216Z"/><path fill-rule="evenodd" d="M207.232 87.445L207.232 87.445L207.232 87.445C199.853 89.661 194.079 95.435 191.863 102.814L191.863 102.814L191.863 102.814C189.646 95.435 183.872 89.661 176.493 87.445L176.493 87.445L176.493 87.445C183.872 85.228 189.646 79.454 191.863 72.075L191.863 72.075L191.863 72.075C194.079 79.454 199.853 85.228 207.232 87.445Z"/></svg>
+      <div class="foot__end"><p>© <span id="year">2026</span> Nova Car Detailing LLC</p><p>Mobile auto detailing in Charlotte &amp; Mecklenburg County, NC</p></div>
     </div>
   </footer>
 
-  <!-- ===== Mobile dock ===== -->
   <nav class="dock" aria-label="Quick contact">
-    <a class="is-call" data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a>
-    <a class="is-text" data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
+    <a data-tel href="tel:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> Call now</a><a data-sms href="sms:+19808885780"><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg> Text us</a>
   </nav>
-
-  <a class="totop" href="#" aria-label="Back to top" hidden>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </a>
+  <a class="totop" href="#" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script>
+    (function () {
+      var t = document.getElementById("tick"), b = document.getElementById("tickBtn");
+      b.addEventListener("click", function () {
+        var p = t.classList.toggle("is-paused");
+        b.setAttribute("aria-pressed", String(p));
+        b.setAttribute("aria-label", p ? "Play moving text" : "Pause moving text");
+      });
+    })();
+  </script>
 </body>
 </html>
