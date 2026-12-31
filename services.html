@@ -3,36 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detailing Packages & Pricing — NOVA Car Detailing, Charlotte NC</title>
-  <meta name="description" content="NOVA's 2027 detailing packages: The Spruce Up (from $250), The Premium (from $400) and The Signature (from $575). Full inclusions, a side-by-side comparison, add-ons, and transparent vehicle-condition pricing." />
-  <link rel="canonical" href="https://www.nova-cardetailing.com/services.html" />
-  <meta name="theme-color" content="#0A0D13" />
+  <title>Car Detailing Packages &amp; Prices in Charlotte, NC | NOVA</title>
+  <meta name="description" content="Compare NOVA's mobile detailing packages in Charlotte, NC: Spruce Up from $250, Premium from $400, Signature from $575. Add-ons, clear pricing and free quotes." />
+  <link rel="canonical" href="https://www.nova-cardetailing.com/services" />
+  <meta name="theme-color" content="#176684" />
 
+  <!-- Shared links: Open Graph / X -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="NOVA Car Detailing" />
-  <meta property="og:title" content="Detailing Packages & Pricing — NOVA Car Detailing" />
-  <meta property="og:description" content="The Spruce Up, The Premium and The Signature — full inclusions, comparison, add-ons and transparent condition pricing." />
-  <meta property="og:image" content="assets/img/polish-1280.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="NOVA Signature Auto Detailing" />
+  <meta property="og:url" content="https://www.nova-cardetailing.com/services" />
+  <meta property="og:title" content="Car Detailing Packages &amp; Prices in Charlotte, NC | NOVA" />
+  <meta property="og:description" content="Compare NOVA's mobile detailing packages in Charlotte, NC: Spruce Up from $250, Premium from $400, Signature from $575. Add-ons, clear pricing and free quotes." />
+  <meta property="og:image" content="https://www.nova-cardetailing.com/assets/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A gloved hand wiping a glossy black car hood with a microfiber towel" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="fresh.css?v=5" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/satoshi.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fresh.css?v=6" />
   <script>document.documentElement.classList.add("js")</script>
+  <script src="/config.js?v=4" defer></script>
+  <!-- If the script can't load, show everything instead of waiting to animate it in -->
+  <script src="/app.js?v=3" defer onerror="document.documentElement.classList.remove('js')"></script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nova-cardetailing.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Detailing", "item": "https://www.nova-cardetailing.com/services.html" }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.nova-cardetailing.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Detailing",
+          "item": "https://www.nova-cardetailing.com/services"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Mobile car detailing",
+      "serviceType": "Car detailing",
+      "provider": {
+        "@type": "AutomotiveBusiness",
+        "@id": "https://www.nova-cardetailing.com/#business",
+        "name": "NOVA Signature Auto Detailing",
+        "url": "https://www.nova-cardetailing.com/",
+        "telephone": "+1-980-888-5780"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Charlotte",
+          "sameAs": "https://en.wikipedia.org/wiki/Charlotte,_North_Carolina"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Mecklenburg County, North Carolina"
+        }
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "The Spruce Up",
+          "url": "https://www.nova-cardetailing.com/services",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 250,
+            "priceCurrency": "USD"
+          },
+          "description": "Interior and exterior detail. Starting price."
+        },
+        {
+          "@type": "Offer",
+          "name": "The Premium",
+          "url": "https://www.nova-cardetailing.com/services",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 400,
+            "priceCurrency": "USD"
+          },
+          "description": "Everything in The Spruce Up plus clay bar treatment, hand-applied wax and black trim restoration. Starting price."
+        },
+        {
+          "@type": "Offer",
+          "name": "The Signature",
+          "url": "https://www.nova-cardetailing.com/services",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 575,
+            "priceCurrency": "USD"
+          },
+          "description": "Everything in The Premium plus engine bay detailing and UV-protective interior treatment. Starting price."
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -48,8 +129,8 @@
 
   <header class="mast" id="mast" data-open="false">
     <div class="mast__inner">
-      <a href="index.html" class="brand" aria-label="NOVA Car Detailing, home"><img class="brand__logo" src="assets/nova-logo.svg?v=2" width="460" height="183" alt="" /></a>
-      <nav class="mast__nav" aria-label="Primary"><a href="index.html">Home</a><a href="services.html" aria-current="page">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a></nav>
+      <a href="/" class="brand" aria-label="NOVA Signature Auto Detailing, home"><img class="brand__logo" src="/assets/nova-logo.svg?v=2" width="460" height="183" alt="" /></a>
+      <nav class="mast__nav" aria-label="Primary"><a href="/">Home</a><a href="/services" aria-current="page">Detailing</a><a href="/memberships">Memberships</a><a href="/our-work">Our Work</a></nav>
       <div class="mast__actions">
         <a class="mast__phone" data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a>
         <a class="go" data-book data-book-keeplabel href="#book">Get a free quote <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a>
@@ -58,7 +139,7 @@
     </div>
   </header>
   <nav class="mobnav" id="mobnav" aria-label="Mobile">
-    <a href="index.html">Home</a><a href="services.html" aria-current="page">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a>
+    <a href="/">Home</a><a href="/services" aria-current="page">Detailing</a><a href="/memberships">Memberships</a><a href="/our-work">Our Work</a>
     <div class="mobnav__foot"><a class="go go--ink" data-book data-book-keeplabel href="#book">Get a free quote <i><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></i></a></div>
   </nav>
 
@@ -75,7 +156,7 @@
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Any extra condition charges explained before we start</li>
         </ul>
       </div>
-      <div class="phead__img"><picture><source type="image/webp" srcset="assets/img/work/wheel-detail-640.webp 640w, assets/img/work/wheel-detail-1200.webp 1200w" sizes="(max-width:900px) 100vw, 45vw" /><img src="assets/img/work/wheel-detail-1200.jpg" srcset="assets/img/work/wheel-detail-640.jpg 640w, assets/img/work/wheel-detail-1200.jpg 1200w" sizes="(max-width:900px) 100vw, 45vw" alt="Close-up of a glossy black alloy wheel with a freshly dressed tire" width="1200" height="1600" fetchpriority="high" /></picture></div>
+      <div class="phead__img"><picture><source type="image/avif" srcset="/assets/img/work/wheel-detail-480.avif 480w, /assets/img/work/wheel-detail-800.avif 800w, /assets/img/work/wheel-detail-1200.avif 1200w" sizes="(max-width:900px) 100vw, 45vw" /><img src="/assets/img/work/wheel-detail-1200.jpg" srcset="/assets/img/work/wheel-detail-640.jpg 640w, /assets/img/work/wheel-detail-1200.jpg 1200w" sizes="(max-width:900px) 100vw, 45vw" alt="Close-up of a glossy black alloy wheel with a freshly dressed tire" width="1200" height="1600" fetchpriority="high" /></picture></div>
     </header>
     <nav class="subnav" aria-label="On this page">
       <div class="wrap subnav__inner">
@@ -112,7 +193,7 @@
           </article>
 
           <!-- Premium -->
-          <article class="tier tier--best on-dark" id="premium" data-reveal data-reveal-d="1">
+          <article class="tier tier--best on-dark" id="premium" data-reveal>
             <span class="tier__flag tier__flag--blue">Best seller</span>
             <h2 class="tier__name">The Premium</h2>
             <p class="tier__tag">A deeper clean, smoother paint, and a wax that keeps it glossy for weeks.</p>
@@ -130,7 +211,7 @@
           </article>
 
           <!-- Signature -->
-          <article class="tier tier--flag" id="signature" data-reveal data-reveal-d="2">
+          <article class="tier tier--flag" id="signature" data-reveal>
             <span class="tier__flag">Show car ready</span>
             <h2 class="tier__name">The Signature</h2>
             <p class="tier__tag">Everything we offer, in one showroom-worthy detail. Nothing left out.</p>
@@ -188,7 +269,7 @@
       <div class="wrap">
         <header class="head" data-reveal><div><h2 class="big">Make it exactly yours.</h2></div><p class="lede">Add a little extra where your car needs it most. These are optional upgrades — separate from the condition pricing below.</p></header>
 
-        <div class="rows" data-reveal>
+        <div class="rows" data-reveal-group>
           <div class="rows__item">
             <div><div class="n">Interior shampoo &amp; extraction</div><div class="d">Deep shampoo and extraction of carpets and upholstery. Not included in any package or standard monthly membership.</div></div>
             <div class="p">+$150</div>
@@ -211,7 +292,7 @@
       <div class="wrap">
         <header class="head" data-reveal><div><p class="label">Vehicle condition pricing</p><h2 class="big">Honest pricing, zero surprises.</h2></div><p class="lede">Some conditions take extra time, specialized products, or work beyond a standard detail. When they apply, we walk you through the added cost up front — always before we start, never at the end.</p></header>
 
-        <div class="rows" data-reveal>
+        <div class="rows" data-reveal-group>
           <div class="rows__item"><div class="n">Excessive pet hair removal</div><div class="p">$50–$100+</div></div>
           <div class="rows__item"><div class="n">Excessive interior grime or heavy buildup</div><div class="p">$50–$100+</div></div>
           <div class="rows__item"><div class="n">Excessive sand removal</div><div class="p">$50–$100+</div></div>
@@ -234,7 +315,7 @@
             <h2 class="big">Simple scheduling terms.</h2>
             <p class="lede">We hold your time slot and plan our day around it. These terms keep scheduling fair for everyone — and are separate from vehicle-condition pricing.</p>
           </div>
-          <div class="callout" data-reveal data-reveal-d="1">
+          <div class="callout" data-reveal>
             <div class="policy">
               <div>
                 <div class="amt">$25</div>
@@ -257,7 +338,7 @@
           <h2 class="big">Not sure which to pick? We'll help.</h2>
           <p class="lede">Tell us your vehicle and its condition — we'll recommend the perfect package and send a free, exact quote.</p>
         </header>
-        <div class="reach" data-reveal>
+        <div class="reach" data-reveal-group>
           <a data-tel href="tel:+19808885780"><span data-phone-text>(980) 888-5780</span><small>Call: the fastest way to a quote</small><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></a>
           <a data-sms href="sms:+19808885780"><span>Text us anytime</span><small>Share your vehicle &amp; location</small><svg class="ico" aria-hidden="true"><use href="#i-sms"/></svg></a>
           <a data-email href="mailto:daymond@nova-cardetailing.com"><span class="mailtxt" data-email-text>daymond@nova-cardetailing.com</span><small>For longer questions</small><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a>
@@ -275,11 +356,11 @@
             <a href="https://www.facebook.com/novacardetails/" target="_blank" rel="noopener" aria-label="NOVA on Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.54-1.5h1.64V3.6c-.28-.04-1.25-.12-2.38-.12-2.35 0-3.96 1.44-3.96 4.08v2.27H7.9V13h2.47v8z"/></svg></a>
             <a href="https://www.linkedin.com/in/daymond-turner-2a64a6168" target="_blank" rel="noopener" aria-label="Daymond Turner on LinkedIn"><svg viewBox="0 0 24 24"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.3 8.4h3.3V21H3.3zM9.4 8.4h3.16v1.72h.05c.44-.83 1.52-1.7 3.12-1.7 3.34 0 3.96 2.2 3.96 5.06V21h-3.3v-5.8c0-1.38-.03-3.16-1.93-3.16-1.93 0-2.22 1.5-2.22 3.06V21H9.4z"/></svg></a>
           </div></div>
-        <nav aria-label="Explore"><h4>Explore</h4><a href="index.html">Home</a><a href="services.html">Detailing</a><a href="memberships.html">Memberships</a><a href="our-work.html">Our Work</a></nav>
-        <nav aria-label="Packages"><h4>Packages</h4><a href="services.html#spruce-up">The Spruce Up</a><a href="services.html#premium">The Premium</a><a href="services.html#signature">The Signature</a><a href="services.html#addons">Add-ons</a></nav>
-        <div class="foot__c"><h4>Contact</h4><a data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a><a data-email href="mailto:daymond@nova-cardetailing.com" data-email-text>daymond@nova-cardetailing.com</a><p>Charlotte, NC. By appointment.</p></div>
+        <nav aria-label="Explore"><h2>Explore</h2><a href="/">Home</a><a href="/services">Detailing</a><a href="/memberships">Memberships</a><a href="/our-work">Our Work</a></nav>
+        <nav aria-label="Packages"><h2>Packages</h2><a href="/services#spruce-up">The Spruce Up</a><a href="/services#premium">The Premium</a><a href="/services#signature">The Signature</a><a href="/services#addons">Add-ons</a></nav>
+        <div class="foot__c"><h2>Contact</h2><a data-tel href="tel:+19808885780" data-phone-text>(980) 888-5780</a><a data-email href="mailto:daymond@nova-cardetailing.com" data-email-text>daymond@nova-cardetailing.com</a><p>Charlotte, NC. By appointment.</p></div>
       </div>
-      <img class="foot__word" src="assets/nova-title.svg" alt="" width="352" height="112" loading="lazy">
+      <img class="foot__word" src="/assets/nova-title.svg" alt="" width="352" height="112" loading="lazy">
       <div class="foot__end"><p>© <span id="year">2026</span> Nova Car Detailing LLC</p><p>Mobile auto detailing in Charlotte &amp; Mecklenburg County, NC</p></div>
     </div>
   </footer>
@@ -289,7 +370,5 @@
   </nav>
   <a class="totop" href="#" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
-  <script src="config.js?v=3"></script>
-  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  // Cloudflare settings for this static site. There is no build step.
+  "name": "nova-website",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

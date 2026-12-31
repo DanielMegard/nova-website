@@ -1,0 +1,18 @@
+# Pages, fresh.css and app.js keep the default: always checked for a newer copy.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Photos and video: kept for 30 days. To change one sooner, save it under a new name.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep the workers.dev copy out of Google, so only the real domain ranks.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
