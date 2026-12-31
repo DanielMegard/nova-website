@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOVA Car Detailing — app.js
+   NOVA Signature Auto Detailing — app.js
    Progressive enhancement only. The site works fully without JavaScript.
    All motion respects prefers-reduced-motion.
    ========================================================================== */
@@ -36,7 +36,7 @@
       if (!target) {
         // Offline: scroll in-page if the booking section is on this page,
         // otherwise route to it on the home page.
-        var anchor = bk.anchor || "index.html#book";
+        var anchor = bk.anchor || "/#book";
         var hash = anchor.indexOf("#") > -1 ? anchor.split("#")[1] : "book";
         target = document.getElementById(hash) ? "#" + hash : anchor;
       }
@@ -73,12 +73,23 @@
   }
 
   /* ---------- Scroll reveal -------------------------------------------- */
-  var reveals = $$("[data-reveal]");
+  // [data-reveal] fades in itself; [data-reveal-group] fades in its children.
+  // Items that enter the screen together are staggered. .is-done hands the
+  // element back to its normal styles (hover states and so on).
+  var reveals = $$("[data-reveal], [data-reveal-group] > *");
   if (reduce || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) { el.classList.add("is-in"); });
+    reveals.forEach(function (el) { el.classList.add("is-in", "is-done"); });
   } else {
     var ro = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); } });
+      var n = 0;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, wait = Math.min(n++, 5) * 70;
+        ro.unobserve(el);
+        el.style.setProperty("--d", wait + "ms");
+        el.classList.add("is-in");
+        setTimeout(function () { el.classList.add("is-done"); el.style.removeProperty("--d"); }, wait + 1400);
+      });
     }, { threshold: 0.12, rootMargin: "0px 0px -7% 0px" });
     reveals.forEach(function (el) { ro.observe(el); });
   }
@@ -89,13 +100,15 @@
     var suffix = el.getAttribute("data-suffix") || "";
     var prefix = el.getAttribute("data-prefix") || "";
     if (reduce) { el.textContent = prefix + target.toLocaleString() + suffix; return; }
+    // Hold the final width so the numbers beside it don't move
+    el.style.minWidth = Math.ceil(el.getBoundingClientRect().width) + "px";
     var t0 = performance.now(), dur = 1500;
     (function tick(now) {
       var p = Math.min((now - t0) / dur, 1);
       var e = 1 - Math.pow(1 - p, 3);
       el.textContent = prefix + Math.floor(e * target).toLocaleString() + suffix;
       if (p < 1) requestAnimationFrame(tick);
-      else el.textContent = prefix + target.toLocaleString() + suffix;
+      else { el.textContent = prefix + target.toLocaleString() + suffix; el.style.minWidth = ""; }
     })(performance.now());
   }
   var counters = $$("[data-count]");
@@ -112,18 +125,20 @@
   /* ---------- Before / After slider ------------------------------------ */
   var ba = $("#ba");
   if (ba) {
-    var before = $(".ba__before", ba), handle = $(".ba__handle", ba);
-    var dragging = false;
+    var handle = $(".ba__handle", ba);
+    var dragging = false, demo = 0, touched = false;
+    function place(pct) { ba.style.setProperty("--x", pct.toFixed(2)); }
     function set(pct) {
+      cancelAnimationFrame(demo); touched = true; // the visitor always wins over the demo
       pct = Math.max(0, Math.min(100, pct));
-      before.style.clipPath = "inset(0 " + (100 - pct) + "% 0 0)";
-      handle.style.left = pct + "%";
+      place(pct);
       handle.setAttribute("aria-valuenow", String(Math.round(pct)));
     }
     function pctFrom(x) { var r = ba.getBoundingClientRect(); return ((x - r.left) / r.width) * 100; }
     ba.addEventListener("pointerdown", function (e) { dragging = true; ba.setPointerCapture && ba.setPointerCapture(e.pointerId); set(pctFrom(e.clientX)); handle.focus(); });
+    ba.addEventListener("dragstart", function (e) { e.preventDefault(); }); // or the browser drags the photo instead
     ba.addEventListener("pointermove", function (e) { if (dragging) set(pctFrom(e.clientX)); });
-    window.addEventListener("pointerup", function () { dragging = false; });
+    ["pointerup", "pointercancel"].forEach(function (n) { window.addEventListener(n, function () { dragging = false; }); });
     handle.addEventListener("keydown", function (e) {
       var n = parseFloat(handle.getAttribute("aria-valuenow")) || 50;
       if (e.key === "ArrowLeft") { set(n - 4); e.preventDefault(); }
@@ -131,7 +146,24 @@
       else if (e.key === "Home") { set(0); e.preventDefault(); }
       else if (e.key === "End") { set(100); e.preventDefault(); }
     });
-    set(50);
+
+    // Once, when it is well in view: glide the handle both ways to show it can be dragged
+    if (!reduce && "IntersectionObserver" in window) {
+      var bo = new IntersectionObserver(function (es) {
+        if (!es[es.length - 1].isIntersecting) return;
+        bo.disconnect();
+        ba.classList.add("is-shown");
+        if (touched) return;
+        var t0 = performance.now() + 500, dur = 2600;
+        (function glide(now) {
+          var p = Math.max(0, Math.min((now - t0) / dur, 1));
+          // One soft wave that starts and ends still, in the middle
+          place(50 + 20 * Math.sin(p * 2 * Math.PI) * Math.sin(p * Math.PI));
+          if (p < 1) demo = requestAnimationFrame(glide);
+        })(performance.now());
+      }, { threshold: 0.55 });
+      bo.observe(ba);
+    }
   }
 })();
 
@@ -202,7 +234,7 @@
     var again = function () { if (film.src && film.paused && !document.hidden) run(); };
     ["visibilitychange", "pointerdown", "keydown", "scroll"].forEach(function (n) { document.addEventListener(n, again, { passive: true }); });
     var getFilm = function () {
-      fetch("assets/video/hero-" + (window.innerWidth <= 800 ? "720" : "1080") + ".mp4").then(function (r) {
+      fetch("/assets/video/hero-" + (window.innerWidth <= 800 ? "720" : "1080") + ".mp4").then(function (r) {
         if (!r.ok) throw new Error("No video");
         return r.blob();
       }).then(function (b) {

@@ -1,0 +1,16 @@
+# Old Wix site addresses -> their closest page here (permanent, so Google moves the ranking over)
+/our-services /services 301
+/about-us /#standard 301
+/testimonials /our-work#reviews 301
+/contact-us /#book 301
+/blog /services 301
+/post/more-than-a-wash /services 301
+/post/headlight /services#addons 301
+/english-privacy-policy / 301
+/accessibility-statement / 301
+
+# Earlier addresses of the new pages
+/index.html / 301
+/services.html /services 301
+/memberships.html /memberships 301
+/our-work.html /our-work 301

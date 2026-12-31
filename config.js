@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NOVA Car Detailing — config.js
+   NOVA Signature Auto Detailing — config.js
    SINGLE SOURCE OF TRUTH for contact details + booking behavior.
    Edit here only. app.js hydrates the page from this object.
 
@@ -13,7 +13,7 @@
      Direct call / text / email links keep working in BOTH modes.
    ========================================================================== */
 window.NOVA_CONFIG = {
-  name: "NOVA Car Detailing",
+  name: "NOVA Signature Auto Detailing",
   phoneDisplay: "(980) 888-5780",
   phoneHref: "tel:+19808885780",
   smsHref: "sms:+19808885780",
@@ -25,7 +25,7 @@ window.NOVA_CONFIG = {
     url: "",                        // ← paste the Urable booking link here
     label: "Book online",           // button text once online booking is live
     labelOffline: "Book a detail",  // button text while booking is by phone
-    anchor: "index.html#book"       // where "Book" scrolls/sends when offline
+    anchor: "/#book"       // where "Book" scrolls/sends when offline
   },
 
   social: {
